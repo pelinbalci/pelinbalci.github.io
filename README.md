@@ -57,8 +57,6 @@ Before committing, rebuild the outputs for the content you changed:
 
 The main Projects page and the CV's short project summaries share [cv/projects.md](cv/projects.md). Edit this Markdown source, then regenerate; the generator updates the catalog inside `projects.html`. See [the CV editing guide](cv/README.md) for the project fields and other CV sections.
 
-The root [_config.yml](_config.yml) excludes the `cv/` source folder from Jekyll processing. These Markdown files are consumed by the Python generator; publishing them as standalone Jekyll pages can fail on month-only event dates such as `2024-02`. The generated `cv.html`, `projects.html`, and `assets/data/cv.json` remain part of the published website.
-
 The chatbot workflow runs on `master`/`main` pushes only when a changed path matches its filters: `notes/**`, `assets/components/**`, `cv.html`, `projects.html`, `about.html`, or `chatbot/create_chunks.py`. Changes only to `cv/*.md` or `assets/data/cv.json` do not trigger a push-based chatbot update. The weekly and manual runs remain available.
 
 Review `git status --short` and stage the files for the intended change explicitly. The chatbot workflow generates and uploads `chatbot/chunks.json`; local chunk exports and backup HTML pages are not required for a website update.
