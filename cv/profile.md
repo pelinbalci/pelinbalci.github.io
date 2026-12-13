@@ -1,13 +1,11 @@
 ---
 name: "Pelin Balcı"
 title: "Senior Lead Machine Learning Engineer"
-meta: "Istanbul · 13+ years · MSc Industrial Engineering, Bilkent"
-email: "balci.pelin@gmail.com"
+meta: "Istanbul · 10+ years · MSc Industrial Engineering, Bilkent"
+email: "[your.email@example.com]"
 ---
 
-Machine Learning Engineer with 13+ years across applied machine learning, optimization, analytics and engineering, including ML-focused roles since 2019. I architect and deploy production ML systems — currently a multi-agent AI system on AWS at Beko, serving technical teams across 13 countries.
-
-My background spans PyTorch-based model development, reinforcement learning, mathematical optimization and LLM applications, with a focus on system architecture, model evaluation and reliable production deployment.
+I design and ship production ML systems — currently a multi-agent RAG platform with knowledge graphs at Beko. An operations-research background shapes how I work: clear objectives, honest evaluation, and systems that hold up under real constraints.
 
 ## Links
 

@@ -1,17 +1,17 @@
 # Focus areas — the 3 columns on the Overview tab.
 # Each "## " heading is one column. "tools:" is the grey monospace line.
 
-## ML systems & production
-tools: AWS · FastAPI · Docker · Vector databases
+## ML systems & infrastructure
+tools: AWS ECS · Neptune · Qdrant · Databricks
 
-Multi-agent systems, RAG and knowledge graphs, model serving, monitoring and LLM evaluation in production.
+Multi-agent RAG, knowledge graphs, evaluation and monitoring in production.
 
-## Deep learning & model optimization
-tools: PyTorch · TensorFlow · Transformers · TensorFlow Lite
+## Model development & optimization
+tools: PyTorch · TensorFlow Lite · Edge Impulse
 
-Model training and evaluation, fine-tuning, quantization, distributed training, local inference and edge AI.
+LLM fine-tuning and quantization, reinforcement learning, TinyML on-device models.
 
-## Optimization & simulation
-tools: Gurobi · SimPy · XGBoost
+## Operations research
+tools: Gurobi · GAMS · SimPy
 
-Mathematical programming, discrete-event simulation and reinforcement learning — the foundation from industrial engineering.
+Optimization, simulation and forecasting — the foundation from industrial engineering.

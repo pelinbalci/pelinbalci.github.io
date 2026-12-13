@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-13T20:16:19Z",
+  "generated_at": "2026-12-13T18:17:28Z",
   "profile": {
     "name": "Pelin Balcı",
     "title": "Senior Lead Machine Learning Engineer",
-    "meta": "Istanbul · 13+ years · MSc Industrial Engineering, Bilkent",
-    "email": "balci.pelin@gmail.com",
-    "summary_html": "<p>Machine Learning Engineer with 13+ years across applied machine learning, optimization, analytics and engineering, including ML-focused roles since 2019. I architect and deploy production ML systems — currently a multi-agent AI system on AWS at Beko, serving technical teams across 13 countries.</p>\n<p>My background spans PyTorch-based model development, reinforcement learning, mathematical optimization and LLM applications, with a focus on system architecture, model evaluation and reliable production deployment.</p>",
+    "meta": "Istanbul · 10+ years · MSc Industrial Engineering, Bilkent",
+    "email": "[your.email@example.com]",
+    "summary_html": "<p>I design and ship production ML systems — currently a multi-agent RAG platform with knowledge graphs at Beko. An operations-research background shapes how I work: clear objectives, honest evaluation, and systems that hold up under real constraints.</p>",
     "links": [
       {
         "label": "LinkedIn",
@@ -35,41 +35,41 @@
   },
   "featured": [
     {
-      "title": "Multi-agent AI system on AWS",
-      "html": "<p>Architected and deployed a multi-agent system integrating RAG, knowledge graphs and multimodal retrieval for technical teams across 13 countries, with evaluation and observability for response quality, retrieval performance and reliability.</p>",
+      "title": "Multi-agent RAG platform on AWS",
+      "html": "<p>Knowledge-graph + vector retrieval, evaluation and monitoring pipeline, deployed on ECS.</p>",
       "label": "Production · Beko"
     },
     {
-      "title": "Pathology report quality &amp; information extraction",
-      "html": "<p>Agentic workflow that checks pathology report quality, with local-inference experiments (Mistral 7B via Ollama) for privacy-sensitive settings — oral presentation at ECDP 2026. Earlier work compared BERT-based NER with GPT approaches for clinical entity extraction.</p>",
-      "label": "Research · ECDP 2024 & 2026"
+      "title": "Information extraction from pathology reports",
+      "html": "<p>NLP for turning free-text pathology reports into structured data. Presented at ECDP 2026.</p>",
+      "label": "Research · ECDP 2026"
     },
     {
-      "title": "Simulation &amp; optimization for operations",
-      "html": "<p>Combined discrete-event simulation (SimPy) with mathematical programming (Gurobi) for delivery and workforce planning; XGBoost-based predictive optimization to reduce production breakage.</p>",
-      "label": "Applied ML · SabancıDx"
-    },
-    {
-      "title": "Open-weight LLMs &amp; ML systems education",
-      "html": "<p>OpenModelKit, a resource for systematic open-weight LLM selection and evaluation, and contributions to StaffML (Harvard Edge / MLSysBook) for ML systems interview preparation.</p>",
+      "title": "StaffML &amp; TinyTorch contributions",
+      "html": "<p>Contributions to ML-systems education tooling. <mark class=\"todo\">[what you added]</mark></p>",
       "label": "Open source"
+    },
+    {
+      "title": "Aya contributor &amp; mentor",
+      "html": "<p>Multilingual LLM research community, plus invited talks at universities and data communities.</p>",
+      "label": "Community"
     }
   ],
   "focus": [
     {
-      "title": "ML systems &amp; production",
-      "html": "<p>Multi-agent systems, RAG and knowledge graphs, model serving, monitoring and LLM evaluation in production.</p>",
-      "tools": "AWS · FastAPI · Docker · Vector databases"
+      "title": "ML systems &amp; infrastructure",
+      "html": "<p>Multi-agent RAG, knowledge graphs, evaluation and monitoring in production.</p>",
+      "tools": "AWS ECS · Neptune · Qdrant · Databricks"
     },
     {
-      "title": "Deep learning &amp; model optimization",
-      "html": "<p>Model training and evaluation, fine-tuning, quantization, distributed training, local inference and edge AI.</p>",
-      "tools": "PyTorch · TensorFlow · Transformers · TensorFlow Lite"
+      "title": "Model development &amp; optimization",
+      "html": "<p>LLM fine-tuning and quantization, reinforcement learning, TinyML on-device models.</p>",
+      "tools": "PyTorch · TensorFlow Lite · Edge Impulse"
     },
     {
-      "title": "Optimization &amp; simulation",
-      "html": "<p>Mathematical programming, discrete-event simulation and reinforcement learning — the foundation from industrial engineering.</p>",
-      "tools": "Gurobi · SimPy · XGBoost"
+      "title": "Operations research",
+      "html": "<p>Optimization, simulation and forecasting — the foundation from industrial engineering.</p>",
+      "tools": "Gurobi · GAMS · SimPy"
     }
   ],
   "experience": [
@@ -210,7 +210,98 @@
       "url": "https://github.com/pelinbalci/pelinbalci.github.io"
     }
   ],
-  "work": [],
+  "work": [
+    {
+      "id": "2026-ecdp",
+      "date": "2026-05",
+      "type": "talk",
+      "title": "Information extraction from pathology reports",
+      "role": "Presenter",
+      "org": "ECDP 2026",
+      "url": "[link to abstract or program]",
+      "link_label": "Abstract",
+      "image": "",
+      "thumbnail": "",
+      "featured": true,
+      "draft": true,
+      "html": "<p><mark class=\"todo\">[One line: what you presented and to whom.]</mark></p>"
+    },
+    {
+      "id": "2026-staffml",
+      "date": "2026-01",
+      "type": "oss",
+      "title": "StaffML — [contribution title]",
+      "role": "Contributor",
+      "org": "StaffML",
+      "url": "[link to merged pull request]",
+      "link_label": "Pull request",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": true,
+      "html": "<p><mark class=\"todo\">[What the merged change does, in one sentence.]</mark></p>"
+    },
+    {
+      "id": "2025-tvt-webinar",
+      "date": "2025-11",
+      "type": "video",
+      "title": "[Webinar title]",
+      "role": "Invited speaker",
+      "org": "Türkiye Veri Topluluğu",
+      "url": "[YouTube link — the thumbnail appears automatically]",
+      "link_label": "Watch on YouTube",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": true,
+      "html": "<p><mark class=\"todo\">[One line on the topic.]</mark></p>"
+    },
+    {
+      "id": "2025-tinytorch",
+      "date": "2025-09",
+      "type": "oss",
+      "title": "TinyTorch — [contribution]",
+      "role": "Contributor",
+      "org": "TinyTorch",
+      "url": "[repository or PR link]",
+      "link_label": "Repository",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": true,
+      "html": "<p><mark class=\"todo\">[What you built or fixed.]</mark></p>"
+    },
+    {
+      "id": "2025-bau-ai-revolution",
+      "date": "2025-04",
+      "type": "talk",
+      "title": "AI Revolution",
+      "role": "Invited speaker",
+      "org": "Bahçeşehir University",
+      "url": "[event page]",
+      "link_label": "Event page",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": true,
+      "html": "<p><mark class=\"todo\">[Audience and topic in one line.]</mark></p>"
+    },
+    {
+      "id": "2024-aya",
+      "date": "2024-02",
+      "type": "volunteer",
+      "title": "Aya multilingual LLM initiative",
+      "role": "Contributor & mentor",
+      "org": "Cohere For AI",
+      "url": "[project link]",
+      "link_label": "Project",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": true,
+      "html": "<p><mark class=\"todo\">[Your role and the period you were involved.]</mark></p>"
+    }
+  ],
   "education": [
     {
       "title": "Degrees",

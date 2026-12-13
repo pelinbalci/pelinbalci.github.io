@@ -2,24 +2,21 @@
 
 Everything on `cv.html` comes from the files in this folder. You never edit `cv.html` itself.
 
-**After any change, run (from the repository root):**
+**After any change, run:**
 
 ```bash
-python generate-cv-data.py
+python generate-data.py
 ```
 
-This rebuilds `assets/data/cv.json` (and `assets/data/notes.json`). Then commit and push as usual.
-
-> `generate-data.py` only rebuilds the notes — it does **not** update the CV.
+Then commit and push as usual.
 
 ## Where things live
 
 | On the page | File |
 |---|---|
-| Name, title, summary, email, links | `profile.md` |
+| Name, title, summary, links | `profile.md` |
 | Overview → Selected work (4 cards) | `featured.md` |
 | Overview → Focus areas | `focus.md` |
-| Overview → Recent public work | `public-work/*.md` with `featured: true` |
 | Experience tab | `experience/*.md` — one file per role |
 | Projects tab | `projects.md` |
 | Public work tab | `public-work/*.md` — one file per item |
@@ -28,29 +25,9 @@ This rebuilds `assets/data/cv.json` (and `assets/data/notes.json`). Then commit 
 
 ## Adding a talk, PR, video or post
 
-The `public-work/` folder is currently empty (being rebuilt). If it doesn't exist, the Public work tab is simply empty.
-
-1. Create a file in `public-work/`, e.g. `2026-10-pydata-talk.md`. Files starting with `_` are ignored, so you can keep a `_TEMPLATE.md` there.
-2. Start it with:
-
-   ```markdown
-   ---
-   date: "2026-10"
-   type: "talk"            # talk, oss, video, post, volunteering…
-   title: "Talk title"
-   role: "Speaker"
-   org: "PyData Istanbul"
-   url: "https://..."      # YouTube links get a thumbnail automatically
-   link_label: "Slides"    # text on the link button (default: Open)
-   image: ""
-   featured: false         # true → also shown under Overview → Recent public work
-   draft: false            # true → hidden on the live site
-   ---
-
-   One or two lines about what it was.
-   ```
-
-3. Run `python generate-cv-data.py`.
+1. Copy `public-work/_TEMPLATE.md` and rename it, e.g. `2026-10-pydata-talk.md`.
+2. Fill in the lines at the top. Set `draft: false` when it's ready.
+3. Run `python generate-data.py`.
 
 ## Adding a role
 
