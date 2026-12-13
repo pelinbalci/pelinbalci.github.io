@@ -2,6 +2,7 @@
 # Lines right under the heading: kind (small grey label), stack, link (button text), url.
 # Leave "url" empty for client work you can't link to — the button is hidden.
 
+
 ## Information extraction from pathology reports
 kind: Research · NLP
 stack: Transformers · NER
