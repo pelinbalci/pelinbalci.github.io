@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13T18:17:28Z",
+  "generated_at": "2026-12-13T21:04:59Z",
   "profile": {
     "name": "Pelin Balcı",
     "title": "Senior Lead Machine Learning Engineer",
     "meta": "Istanbul · 10+ years · MSc Industrial Engineering, Bilkent",
-    "email": "[your.email@example.com]",
+    "email": "balci.pelin@gmail.com",
     "summary_html": "<p>I design and ship production ML systems — currently a multi-agent RAG platform with knowledge graphs at Beko. An operations-research background shapes how I work: clear objectives, honest evaluation, and systems that hold up under real constraints.</p>",
     "links": [
       {
@@ -210,98 +210,7 @@
       "url": "https://github.com/pelinbalci/pelinbalci.github.io"
     }
   ],
-  "work": [
-    {
-      "id": "2026-ecdp",
-      "date": "2026-05",
-      "type": "talk",
-      "title": "Information extraction from pathology reports",
-      "role": "Presenter",
-      "org": "ECDP 2026",
-      "url": "[link to abstract or program]",
-      "link_label": "Abstract",
-      "image": "",
-      "thumbnail": "",
-      "featured": true,
-      "draft": true,
-      "html": "<p><mark class=\"todo\">[One line: what you presented and to whom.]</mark></p>"
-    },
-    {
-      "id": "2026-staffml",
-      "date": "2026-01",
-      "type": "oss",
-      "title": "StaffML — [contribution title]",
-      "role": "Contributor",
-      "org": "StaffML",
-      "url": "[link to merged pull request]",
-      "link_label": "Pull request",
-      "image": "",
-      "thumbnail": "",
-      "featured": false,
-      "draft": true,
-      "html": "<p><mark class=\"todo\">[What the merged change does, in one sentence.]</mark></p>"
-    },
-    {
-      "id": "2025-tvt-webinar",
-      "date": "2025-11",
-      "type": "video",
-      "title": "[Webinar title]",
-      "role": "Invited speaker",
-      "org": "Türkiye Veri Topluluğu",
-      "url": "[YouTube link — the thumbnail appears automatically]",
-      "link_label": "Watch on YouTube",
-      "image": "",
-      "thumbnail": "",
-      "featured": false,
-      "draft": true,
-      "html": "<p><mark class=\"todo\">[One line on the topic.]</mark></p>"
-    },
-    {
-      "id": "2025-tinytorch",
-      "date": "2025-09",
-      "type": "oss",
-      "title": "TinyTorch — [contribution]",
-      "role": "Contributor",
-      "org": "TinyTorch",
-      "url": "[repository or PR link]",
-      "link_label": "Repository",
-      "image": "",
-      "thumbnail": "",
-      "featured": false,
-      "draft": true,
-      "html": "<p><mark class=\"todo\">[What you built or fixed.]</mark></p>"
-    },
-    {
-      "id": "2025-bau-ai-revolution",
-      "date": "2025-04",
-      "type": "talk",
-      "title": "AI Revolution",
-      "role": "Invited speaker",
-      "org": "Bahçeşehir University",
-      "url": "[event page]",
-      "link_label": "Event page",
-      "image": "",
-      "thumbnail": "",
-      "featured": false,
-      "draft": true,
-      "html": "<p><mark class=\"todo\">[Audience and topic in one line.]</mark></p>"
-    },
-    {
-      "id": "2024-aya",
-      "date": "2024-02",
-      "type": "volunteer",
-      "title": "Aya multilingual LLM initiative",
-      "role": "Contributor & mentor",
-      "org": "Cohere For AI",
-      "url": "[project link]",
-      "link_label": "Project",
-      "image": "",
-      "thumbnail": "",
-      "featured": false,
-      "draft": true,
-      "html": "<p><mark class=\"todo\">[Your role and the period you were involved.]</mark></p>"
-    }
-  ],
+  "work": [],
   "education": [
     {
       "title": "Degrees",

@@ -2,7 +2,7 @@
 name: "Pelin Balcı"
 title: "Senior Lead Machine Learning Engineer"
 meta: "Istanbul · 10+ years · MSc Industrial Engineering, Bilkent"
-email: "[your.email@example.com]"
+email: "balci.pelin@gmail.com"
 ---
 
 I design and ship production ML systems — currently a multi-agent RAG platform with knowledge graphs at Beko. An operations-research background shapes how I work: clear objectives, honest evaluation, and systems that hold up under real constraints.
