@@ -1,17 +1,17 @@
 # Focus areas — the 3 columns on the Overview tab.
-# Each "## " heading is one column. "tools:" is the grey monospace line.
+# Each "## " heading is one column. "tools:" lists the supporting technologies.
 
-## ML systems & infrastructure
-tools: AWS ECS · Neptune · Qdrant · Databricks
+## Agentic AI & production systems
+tools: AWS · Neptune · Qdrant · FastAPI · Docker · Langfuse
 
-Multi-agent RAG, knowledge graphs, evaluation and monitoring in production.
+Supervisor-based multi-agent architectures, tool calling, RAG and knowledge-graph querying. Evaluation, tracing and load testing support reliable production behavior.
 
-## Model development & optimization
-tools: PyTorch · TensorFlow Lite · Edge Impulse
+## Language-model evaluation & optimization
+tools: PyTorch · Unsloth · PyTorch Lightning · DeepSpeed · GGUF
 
-LLM fine-tuning and quantization, reinforcement learning, TinyML on-device models.
+Benchmarking open-weight and proprietary models, supervised fine-tuning, quantization, local inference and distributed training under deployment constraints.
 
-## Operations research
-tools: Gurobi · GAMS · SimPy
+## Applied ML & operations research
+tools: Python · XGBoost · TensorFlow · Gurobi · SimPy
 
-Optimization, simulation and forecasting — the foundation from industrial engineering.
+Reinforcement learning, predictive optimization, forecasting and discrete-event simulation, grounded in industrial engineering and mathematical modeling.

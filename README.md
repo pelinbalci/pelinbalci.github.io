@@ -23,11 +23,43 @@ A beautiful, interactive AI platform for organizing and sharing learning notes. 
 ```bash
 git clone https://github.com/pelinbalci/pelinbalci.github.io.git
 cd pelinbalci.github.io
+git switch dev
 cp notes/_template.md notes/your-topic.md  # Create new note
 # Edit the note, then:
 python generate-data.py  # Update graph data
-git add . && git commit -m "Add note" && git push
+git add notes/your-topic.md assets/data/notes.json
+git commit -m "Add note"
+git push origin dev
 ```
+
+---
+
+## Branch rules and generated files
+
+The project's branch convention is:
+
+| Branch | Purpose |
+| --- | --- |
+| `dev` | Website publishing branch. Push reviewed website changes here to publish through the existing GitHub Pages setup. |
+| `master` | Chatbot update branch. Matching content changes trigger generation of embeddings/chunks and upload to Hugging Face Spaces. |
+| `main` | Also supported by the chatbot workflow if this branch is used. |
+
+Website publishing is configured in the repository's GitHub Pages settings. Chatbot automation is defined in [update-chatbot.yml](.github/workflows/update-chatbot.yml); it also runs weekly on Sunday at 00:00 UTC and can be started manually.
+
+Before committing, rebuild the outputs for the content you changed:
+
+| Changed content | Run from the repository root | Include in the commit |
+| --- | --- | --- |
+| Notes or components used by notes | `python generate-data.py` | Edited Markdown/components and `assets/data/notes.json` |
+| CV or project content | `python generate-cv-data.py --cv-only` | Edited files under `cv/`, `assets/data/cv.json`, and `projects.html` when changed |
+| Both notes and CV/projects | `python generate-cv-data.py` | Edited sources and all changed generated outputs above |
+| CSS or JavaScript only | No content generation needed | Edited styles/scripts |
+
+The main Projects page and the CV's short project summaries share [cv/projects.md](cv/projects.md). Edit this Markdown source, then regenerate; the generator updates the catalog inside `projects.html`. See [the CV editing guide](cv/README.md) for the project fields and other CV sections.
+
+The chatbot workflow runs on `master`/`main` pushes only when a changed path matches its filters: `notes/**`, `assets/components/**`, `cv.html`, `projects.html`, `about.html`, or `chatbot/create_chunks.py`. Changes only to `cv/*.md` or `assets/data/cv.json` do not trigger a push-based chatbot update. The weekly and manual runs remain available.
+
+Review `git status --short` and stage the files for the intended change explicitly. The chatbot workflow generates and uploads `chatbot/chunks.json`; local chunk exports and backup HTML pages are not required for a website update.
 
 ---
 
