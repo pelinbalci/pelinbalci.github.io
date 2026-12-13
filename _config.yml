@@ -1,0 +1,13 @@
+# CV Markdown is input to generate-cv-data.py, not standalone Jekyll pages.
+# Keep month-only event dates and draft records out of Jekyll's page metadata.
+# The generated cv.html, projects.html and assets/data/cv.json remain published.
+exclude:
+  - cv
+  # Preserve Jekyll's standard dependency exclusions.
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
