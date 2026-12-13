@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-13T19:32:09Z",
+  "generated_at": "2026-12-13T18:17:28Z",
   "profile": {
     "name": "Pelin Balcı",
     "title": "Senior Lead Machine Learning Engineer",
-    "meta": "Istanbul · MSc Industrial Engineering, Bilkent",
-    "email": "balci.pelin@gmail.com",
-    "summary_html": "<p>Machine Learning Engineer with 13+ years of experience across machine learning, mathematical optimization, analytics and engineering, including ML-focused roles since 2019. At Beko, I lead the development of a production multi-agent AI system on AWS, supporting technical teams across 13 countries.</p>\n<p>My work combines agent architecture, language-model evaluation and knowledge-graph retrieval with experience in reinforcement learning, fine-tuning and distributed training. Alongside industry work, I build independent AI applications and conduct clinical NLP and report-quality research, with findings presented at the European Congress on Digital Pathology.</p>",
+    "meta": "Istanbul · 10+ years · MSc Industrial Engineering, Bilkent",
+    "email": "[your.email@example.com]",
+    "summary_html": "<p>I design and ship production ML systems — currently a multi-agent RAG platform with knowledge graphs at Beko. An operations-research background shapes how I work: clear objectives, honest evaluation, and systems that hold up under real constraints.</p>",
     "links": [
       {
         "label": "LinkedIn",
@@ -35,41 +35,41 @@
   },
   "featured": [
     {
-      "title": "Multi-agent AI across 13 countries",
-      "html": "<p>Architected and deployed an AWS-based assistant that helps technical teams discover AI projects and reuse knowledge. A supervisor coordinates specialized agents for knowledge-graph querying, multimodal retrieval, coding, web search and response validation.</p>",
+      "title": "Multi-agent RAG platform on AWS",
+      "html": "<p>Knowledge-graph + vector retrieval, evaluation and monitoring pipeline, deployed on ECS.</p>",
       "label": "Production · Beko"
     },
     {
-      "title": "Language-model evaluation &amp; efficiency",
-      "html": "<p>Developed a 500-question benchmark comparing open-weight and proprietary models. Independent experiments cover supervised fine-tuning of 0.5B–7B models, quantization and distributed training on dual NVIDIA L4 GPUs. <a href=\"https://github.com/pelinbalci/SLM-FineTune\">Fine-tuning implementations</a></p>",
-      "label": "Benchmarking · Fine-tuning"
+      "title": "Information extraction from pathology reports",
+      "html": "<p>NLP for turning free-text pathology reports into structured data. Presented at ECDP 2026.</p>",
+      "label": "Research · ECDP 2026"
     },
     {
-      "title": "Clinical NLP &amp; pathology report quality",
-      "html": "<p>Compared BERT-based NER and GPT approaches for extracting information from pathology reports in 2024. Developed an agentic report-quality assessment workflow presented in 2026, with local-inference experiments for privacy-sensitive settings. <a href=\"https://huggingface.co/spaces/patolojiai/pathology-report-checker-skill\">Report-quality tool</a></p>",
-      "label": "Independent research · ECDP 2024 & 2026"
+      "title": "StaffML &amp; TinyTorch contributions",
+      "html": "<p>Contributions to ML-systems education tooling. <mark class=\"todo\">[what you added]</mark></p>",
+      "label": "Open source"
     },
     {
-      "title": "Optimization for industrial operations",
-      "html": "<p>Designed reinforcement-learning workflows for HVAC energy optimization, combined SimPy simulation with Gurobi workforce scheduling, and built predictive models for industrial breakage risk and electricity-system direction.</p>",
-      "label": "Applied ML · SabancıDx"
+      "title": "Aya contributor &amp; mentor",
+      "html": "<p>Multilingual LLM research community, plus invited talks at universities and data communities.</p>",
+      "label": "Community"
     }
   ],
   "focus": [
     {
-      "title": "Agentic AI &amp; production systems",
-      "html": "<p>Supervisor-based multi-agent architectures, tool calling, RAG and knowledge-graph querying. Evaluation, tracing and load testing support reliable production behavior.</p>",
-      "tools": "AWS · Neptune · Qdrant · FastAPI · Docker · Langfuse"
+      "title": "ML systems &amp; infrastructure",
+      "html": "<p>Multi-agent RAG, knowledge graphs, evaluation and monitoring in production.</p>",
+      "tools": "AWS ECS · Neptune · Qdrant · Databricks"
     },
     {
-      "title": "Language-model evaluation &amp; optimization",
-      "html": "<p>Benchmarking open-weight and proprietary models, supervised fine-tuning, quantization, local inference and distributed training under deployment constraints.</p>",
-      "tools": "PyTorch · Unsloth · PyTorch Lightning · DeepSpeed · GGUF"
+      "title": "Model development &amp; optimization",
+      "html": "<p>LLM fine-tuning and quantization, reinforcement learning, TinyML on-device models.</p>",
+      "tools": "PyTorch · TensorFlow Lite · Edge Impulse"
     },
     {
-      "title": "Applied ML &amp; operations research",
-      "html": "<p>Reinforcement learning, predictive optimization, forecasting and discrete-event simulation, grounded in industrial engineering and mathematical modeling.</p>",
-      "tools": "Python · XGBoost · TensorFlow · Gurobi · SimPy"
+      "title": "Operations research",
+      "html": "<p>Optimization, simulation and forecasting — the foundation from industrial engineering.</p>",
+      "tools": "Gurobi · GAMS · SimPy"
     }
   ],
   "experience": [
@@ -146,196 +146,68 @@
   ],
   "projects": [
     {
-      "id": "openmodelkit",
-      "title": "OpenModelKit",
-      "html": "<p>Developed a systematic screening workflow to narrow 500 Hugging Face model repositories to 39 candidates using task, language, licensing and adoption criteria. Defined evaluation criteria for tool calling, structured output, inference latency and deployment feasibility.</p>",
-      "in_cv": true,
-      "kind": "Independent tool · Model selection",
-      "stack": "Open-weight LLMs · Model evaluation",
-      "link": "Explore OpenModelKit",
-      "url": "https://openmodelkit.netlify.app/",
-      "summary": "Open-weight LLM selection and evaluation",
-      "group": "Applications & tools"
-    },
-    {
-      "id": "pathology-report-quality",
-      "title": "Pathology report quality assurance",
-      "html": "<p>Designed and implemented an agentic workflow using a pathology report quality-control skill, with an interactive Hugging Face interface. Conducted local-inference experiments with Mistral 7B through Ollama to assess feasibility for privacy-sensitive healthcare settings. Presented the findings at ECDP 2026. <a href=\"https://reportskill.patoloji.dev/\">Research details</a></p>",
-      "in_cv": true,
-      "kind": "Research · ECDP 2026",
-      "stack": "Agentic workflows · Mistral 7B · Ollama · Hugging Face Spaces",
-      "link": "Try the tool",
-      "url": "https://huggingface.co/spaces/patolojiai/pathology-report-checker-skill",
-      "summary": "Agentic pathology report quality assessment",
-      "group": "Research & ML systems"
-    },
-    {
-      "id": "slm-finetuning",
-      "title": "Small language model fine-tuning &amp; optimization",
-      "html": "<p>Conducted supervised fine-tuning experiments with open-weight models from 0.5B to 7B parameters, including Qwen2.5, Phi-4-mini and DeepSeek-R1-Distill. Explored distributed training on dual NVIDIA L4 GPUs and documented fine-tuning and quantization workflows through implementations and technical articles.</p>",
-      "in_cv": true,
-      "kind": "Independent research · LLM systems",
-      "stack": "Unsloth · PyTorch Lightning · DeepSpeed ZeRO-2 · Quantization",
-      "link": "GitHub",
-      "url": "https://github.com/pelinbalci/SLM-FineTune",
-      "summary": "Fine-tuning, quantization and distributed training",
-      "group": "Research & ML systems"
-    },
-    {
-      "id": "website-chatbot",
-      "title": "Website chatbot",
-      "html": "<p>Built a RAG chatbot that answers questions about my technical notes and professional work. Sentence-transformer embeddings retrieve relevant content, and the Groq API generates responses through a Gradio interface. Deployed on Hugging Face Spaces with GitHub Actions CI/CD.</p>",
-      "in_cv": true,
-      "kind": "Personal project · RAG",
-      "stack": "Sentence Transformers · Groq API · Gradio · Hugging Face Spaces · GitHub Actions",
-      "link": "Try the chatbot",
-      "url": "https://huggingface.co/spaces/pelinbalci/pelin-notes-chat",
-      "summary": "RAG assistant for technical notes",
-      "group": "Applications & tools"
-    },
-    {
-      "id": "expli",
-      "title": "Expli",
-      "html": "<p>Designed an AI-powered explanation assistant that transforms complex text, images and audio into insights tailored to different learning modes, from simple analogies to technical explanations with mathematical notation.</p>",
-      "in_cv": true,
-      "kind": "Personal project · AI learning assistant",
-      "stack": "React · TypeScript · Gemini · KaTeX · Web Audio API · MediaRecorder API · Netlify",
-      "link": "Try Expli",
-      "url": "https://expli.netlify.app/",
-      "summary": "Multimodal explanations for different learning modes",
-      "group": "Applications & tools"
-    },
-    {
-      "id": "pathology-information-extraction",
       "title": "Information extraction from pathology reports",
-      "html": "<p>Compared BERT-based named entity recognition models with GPT-based approaches for structured information extraction from semi-structured pathology reports. Presented the findings as a poster at ECDP 2024.</p>",
-      "in_cv": true,
-      "kind": "Research · ECDP 2024",
+      "html": "<p>Structuring free-text pathology reports with NLP. <mark class=\"todo\">[dataset, method, headline result]</mark></p>",
+      "kind": "Research · NLP",
       "stack": "Transformers · NER",
-      "link": "Research poster",
-      "url": "https://drive.google.com/file/d/1l9rPr03DtO9mIvyQzE9H3jETMRFoNfcw/view",
-      "summary": "BERT and GPT for clinical NLP",
-      "group": "Research & ML systems"
+      "link": "Paper",
+      "url": "https://drive.google.com/file/d/1l9rPr03DtO9mIvyQzE9H3jETMRFofcw/view"
     },
     {
-      "id": "delivery-shift-optimization",
       "title": "Delivery and shift optimization for a fast-food chain",
       "html": "<p>Built a SimPy simulation of the delivery process (order assignment and delivery times) to model the current state. Calculated hourly driver targets from order distributions, then assigned full- and part-time shifts with a Gurobi model that minimizes the gap between target and assigned drivers. The new shifts were validated in the simulation before the live test. <mark class=\"todo\">[result: e.g. delivery time or late deliveries before → after]</mark></p>",
-      "in_cv": true,
       "kind": "Optimization · Client work",
       "stack": "Python · SimPy · Gurobi · SQL",
       "link": "",
-      "url": "",
-      "summary": "Delivery simulation and workforce scheduling",
-      "group": "Applied ML & optimization"
+      "url": ""
     },
     {
-      "id": "energy-imbalance-prediction",
       "title": "Day-ahead energy imbalance direction prediction",
       "html": "<p>Predicts the hourly system imbalance direction for the next day for an energy company, using public EPİAŞ Transparency Platform data. Neural network in PyTorch, deployed on Databricks with weekly retraining and an automated prediction email to the customer. <mark class=\"todo\">[result: e.g. accuracy vs. baseline, how long it ran]</mark></p>",
-      "in_cv": true,
       "kind": "ML in production · Client work",
       "stack": "PyTorch · Databricks · SQL · Power BI",
       "link": "",
-      "url": "",
-      "summary": "Day-ahead electricity system direction forecasting",
-      "group": "Applied ML & optimization"
+      "url": ""
     },
     {
-      "id": "occupancy-detection",
       "title": "Occupancy detection on a microcontroller",
       "html": "<p>On-device occupancy classifier, compared across TensorFlow Lite and Neuton AI.</p>",
-      "in_cv": true,
       "kind": "TinyML",
       "stack": "TensorFlow Lite · Neuton AI",
       "link": "GitHub",
-      "url": "https://github.com/pelinbalci/Tinyml_Occupancy_Detection",
-      "summary": "On-device occupancy classification",
-      "group": "Embedded ML"
+      "url": "https://github.com/pelinbalci/Tinyml_Occupancy_Detection"
     },
     {
-      "id": "audio-motion-classifiers",
       "title": "Audio and motion classifiers",
-      "html": "<p>Two embedded classifiers built end-to-end with Edge Impulse, with write-ups covering audio and motion classification. <a href=\"https://pelinbalci.com/tinyml/2022/01/01/Motion-Classifier.html\">Motion classifier write-up</a></p>",
-      "in_cv": true,
+      "html": "<p>Two embedded classifiers built end-to-end with Edge Impulse, with write-ups.</p>",
       "kind": "TinyML",
       "stack": "Edge Impulse",
       "link": "Write-ups",
-      "url": "https://pelinbalci.com/tinyml/2022/01/17/Audio-Classifier.html",
-      "summary": "Embedded audio and motion classification",
-      "group": "Embedded ML"
+      "url": "https://pelinbalci.com/tinyml/2022/01/17/Audio-Classifier.html"
     },
     {
-      "id": "movie-recommendation",
       "title": "Movie recommendation",
-      "html": "<p>Developed a personalized movie recommendation engine using collaborative filtering with matrix factorization, deployed as an interactive Streamlit application. Users rate movies they have seen and receive suggestions based on their learned preferences.</p>",
-      "in_cv": true,
+      "html": "<p>Recommender system deployed as an interactive web app.</p>",
       "kind": "Live app",
-      "stack": "Python · TensorFlow · Streamlit",
+      "stack": "Python · Streamlit",
       "link": "Open app",
-      "url": "https://pelinbalci-movierecommendation.streamlit.app/",
-      "summary": "Personalized recommendations using collaborative filtering",
-      "group": "Applications & tools"
+      "url": "https://pelinbalci-movierecommendation.streamlit.app/"
     },
     {
-      "id": "easyocr-language-detection",
       "title": "EasyOCR and language detection",
-      "html": "<p>Two interactive Hugging Face Spaces: an EasyOCR application for extracting text from images, and a language-identification interface. Both use Streamlit. <a href=\"https://huggingface.co/spaces/pelinbalci/easyocr\">Try EasyOCR</a> · <a href=\"https://huggingface.co/spaces/pelinbalci/LanguageDetection\">Try language detection</a></p>",
-      "in_cv": true,
+      "html": "<p>Two Hugging Face Spaces for text extraction and language identification.</p>",
       "kind": "Live app",
-      "stack": "Python · EasyOCR · Streamlit · Hugging Face Spaces",
+      "stack": "Hugging Face Spaces",
       "link": "Spaces",
-      "url": "https://huggingface.co/pelinbalci",
-      "summary": "Image text extraction and language identification",
-      "group": "Applications & tools"
+      "url": "https://huggingface.co/pelinbalci"
     },
     {
-      "id": "personal-website",
-      "title": "Personal website — Tiny AI World",
-      "html": "<p>Designed and deployed a portfolio and technical-learning website that connects notes through an interactive knowledge graph. Markdown content is transformed into searchable site data and visualized with D3.js. <a href=\"https://github.com/pelinbalci/pelinbalci.github.io\">Source code</a></p>",
-      "in_cv": true,
-      "kind": "Personal project · Knowledge graph",
+      "title": "Tiny AI World",
+      "html": "<p>Interactive knowledge graph of my learning notes, generated from Markdown.</p>",
+      "kind": "This site",
       "stack": "D3.js · Python · GitHub Pages",
-      "link": "Explore the website",
-      "url": "https://www.pelinbalci.com/",
-      "summary": "Interactive knowledge graph and technical portfolio",
-      "group": "Applications & tools"
-    },
-    {
-      "id": "quantization-notebook",
-      "title": "Quantization",
-      "html": "<p>Interactive experiments with model quantization in PyTorch and TensorFlow. Explore the implementations and run the notebook to follow the workflow.</p>",
-      "in_cv": false,
-      "kind": "Notebook · Model optimization",
-      "stack": "PyTorch · TensorFlow",
-      "link": "View notebook",
-      "url": "https://github.com/pelinbalci/LLM_Notebooks/blob/main/Quantization.ipynb",
-      "summary": "PyTorch and TensorFlow quantization experiments",
-      "group": "Notebooks & tutorials"
-    },
-    {
-      "id": "deep-dream-notebook",
-      "title": "Deep Dream from Scratch",
-      "html": "<p>Explore how neural networks respond to visual features through a Deep Dream implementation in PyTorch. The notebook walks through feature visualization and the image optimization process.</p>",
-      "in_cv": false,
-      "kind": "Notebook · Feature visualization",
-      "stack": "Python · PyTorch",
-      "link": "View notebook",
-      "url": "https://github.com/pelinbalci/deep-dream/blob/main/deep_dream_tutorial.ipynb",
-      "summary": "Neural network feature visualization",
-      "group": "Notebooks & tutorials"
-    },
-    {
-      "id": "gpu-requirements-notebook",
-      "title": "GPU requirements for fine-tuning",
-      "html": "<p>Calculate GPU memory components for full fine-tuning, LoRA and QLoRA, and compare the requirements across models and training approaches.</p>",
-      "in_cv": false,
-      "kind": "Notebook · LLM systems",
-      "stack": "Full fine-tuning · LoRA · QLoRA",
-      "link": "View notebook",
-      "url": "https://github.com/pelinbalci/SLM-FineTune/blob/main/Part_10_GPU_Requirement.ipynb",
-      "summary": "GPU memory for fine-tuning methods",
-      "group": "Notebooks & tutorials"
+      "link": "GitHub",
+      "url": "https://github.com/pelinbalci/pelinbalci.github.io"
     }
   ],
   "work": [

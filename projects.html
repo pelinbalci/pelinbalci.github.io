@@ -11,7 +11,6 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/projects.css">
 </head>
 <body>
     <!-- Header -->
@@ -33,95 +32,227 @@
 
     <!-- Main Content -->
     <main class="main-content">
-        <div class="container portfolio">
-            <header class="portfolio-intro">
-                <h1>Projects</h1>
-                <p>AI applications, research and engineering work. Explore the approaches, technologies and public demos behind each project.</p>
-            </header>
-            <!-- PROJECT-CATALOG:START -->
-<nav class="portfolio-nav" aria-label="Project categories">
-<a href="#project-group-1">Applications &amp; tools</a>
-<a href="#project-group-2">Research &amp; ML systems</a>
-<a href="#project-group-3">Applied ML &amp; optimization</a>
-<a href="#project-group-4">Embedded ML</a>
-<a href="#project-group-5">Notebooks &amp; tutorials</a>
-</nav>
-<section class="portfolio-group" aria-labelledby="project-group-1"><h2 id="project-group-1">Applications &amp; tools</h2>
-<article class="project-detail" id="openmodelkit"><p class="project-detail__kind">Independent tool · Model selection</p><h3>OpenModelKit</h3><div class="project-detail__body"><p>Developed a systematic screening workflow to narrow 500 Hugging Face model repositories to 39 candidates using task, language, licensing and adoption criteria. Defined evaluation criteria for tool calling, structured output, inference latency and deployment feasibility.</p></div>
-<p class="project-detail__stack">Open-weight LLMs · Model evaluation</p>
-<a class="project-detail__link" href="https://openmodelkit.netlify.app/" target="_blank" rel="noopener">Explore OpenModelKit ↗</a>
-</article>
-<article class="project-detail" id="website-chatbot"><p class="project-detail__kind">Personal project · RAG</p><h3>Website chatbot</h3><div class="project-detail__body"><p>Built a RAG chatbot that answers questions about my technical notes and professional work. Sentence-transformer embeddings retrieve relevant content, and the Groq API generates responses through a Gradio interface. Deployed on Hugging Face Spaces with GitHub Actions CI/CD.</p></div>
-<p class="project-detail__stack">Sentence Transformers · Groq API · Gradio · Hugging Face Spaces · GitHub Actions</p>
-<a class="project-detail__link" href="https://huggingface.co/spaces/pelinbalci/pelin-notes-chat" target="_blank" rel="noopener">Try the chatbot ↗</a>
-</article>
-<article class="project-detail" id="expli"><p class="project-detail__kind">Personal project · AI learning assistant</p><h3>Expli</h3><div class="project-detail__body"><p>Designed an AI-powered explanation assistant that transforms complex text, images and audio into insights tailored to different learning modes, from simple analogies to technical explanations with mathematical notation.</p></div>
-<p class="project-detail__stack">React · TypeScript · Gemini · KaTeX · Web Audio API · MediaRecorder API · Netlify</p>
-<a class="project-detail__link" href="https://expli.netlify.app/" target="_blank" rel="noopener">Try Expli ↗</a>
-</article>
-<article class="project-detail" id="movie-recommendation"><p class="project-detail__kind">Live app</p><h3>Movie recommendation</h3><div class="project-detail__body"><p>Developed a personalized movie recommendation engine using collaborative filtering with matrix factorization, deployed as an interactive Streamlit application. Users rate movies they have seen and receive suggestions based on their learned preferences.</p></div>
-<p class="project-detail__stack">Python · TensorFlow · Streamlit</p>
-<a class="project-detail__link" href="https://pelinbalci-movierecommendation.streamlit.app/" target="_blank" rel="noopener">Open app ↗</a>
-</article>
-<article class="project-detail" id="easyocr-language-detection"><p class="project-detail__kind">Live app</p><h3>EasyOCR and language detection</h3><div class="project-detail__body"><p>Two interactive Hugging Face Spaces: an EasyOCR application for extracting text from images, and a language-identification interface. Both use Streamlit. <a href="https://huggingface.co/spaces/pelinbalci/easyocr">Try EasyOCR</a> · <a href="https://huggingface.co/spaces/pelinbalci/LanguageDetection">Try language detection</a></p></div>
-<p class="project-detail__stack">Python · EasyOCR · Streamlit · Hugging Face Spaces</p>
-<a class="project-detail__link" href="https://huggingface.co/pelinbalci" target="_blank" rel="noopener">Spaces ↗</a>
-</article>
-<article class="project-detail" id="personal-website"><p class="project-detail__kind">Personal project · Knowledge graph</p><h3>Personal website — Tiny AI World</h3><div class="project-detail__body"><p>Designed and deployed a portfolio and technical-learning website that connects notes through an interactive knowledge graph. Markdown content is transformed into searchable site data and visualized with D3.js. <a href="https://github.com/pelinbalci/pelinbalci.github.io">Source code</a></p></div>
-<p class="project-detail__stack">D3.js · Python · GitHub Pages</p>
-<a class="project-detail__link" href="https://www.pelinbalci.com/" target="_blank" rel="noopener">Explore the website ↗</a>
-</article>
-</section>
-<section class="portfolio-group" aria-labelledby="project-group-2"><h2 id="project-group-2">Research &amp; ML systems</h2>
-<article class="project-detail" id="pathology-report-quality"><p class="project-detail__kind">Research · ECDP 2026</p><h3>Pathology report quality assurance</h3><div class="project-detail__body"><p>Designed and implemented an agentic workflow using a pathology report quality-control skill, with an interactive Hugging Face interface. Conducted local-inference experiments with Mistral 7B through Ollama to assess feasibility for privacy-sensitive healthcare settings. Presented the findings at ECDP 2026. <a href="https://reportskill.patoloji.dev/">Research details</a></p></div>
-<p class="project-detail__stack">Agentic workflows · Mistral 7B · Ollama · Hugging Face Spaces</p>
-<a class="project-detail__link" href="https://huggingface.co/spaces/patolojiai/pathology-report-checker-skill" target="_blank" rel="noopener">Try the tool ↗</a>
-</article>
-<article class="project-detail" id="slm-finetuning"><p class="project-detail__kind">Independent research · LLM systems</p><h3>Small language model fine-tuning &amp; optimization</h3><div class="project-detail__body"><p>Conducted supervised fine-tuning experiments with open-weight models from 0.5B to 7B parameters, including Qwen2.5, Phi-4-mini and DeepSeek-R1-Distill. Explored distributed training on dual NVIDIA L4 GPUs and documented fine-tuning and quantization workflows through implementations and technical articles.</p></div>
-<p class="project-detail__stack">Unsloth · PyTorch Lightning · DeepSpeed ZeRO-2 · Quantization</p>
-<a class="project-detail__link" href="https://github.com/pelinbalci/SLM-FineTune" target="_blank" rel="noopener">GitHub ↗</a>
-</article>
-<article class="project-detail" id="pathology-information-extraction"><p class="project-detail__kind">Research · ECDP 2024</p><h3>Information extraction from pathology reports</h3><div class="project-detail__body"><p>Compared BERT-based named entity recognition models with GPT-based approaches for structured information extraction from semi-structured pathology reports. Presented the findings as a poster at ECDP 2024.</p></div>
-<p class="project-detail__stack">Transformers · NER</p>
-<a class="project-detail__link" href="https://drive.google.com/file/d/1l9rPr03DtO9mIvyQzE9H3jETMRFoNfcw/view" target="_blank" rel="noopener">Research poster ↗</a>
-</article>
-</section>
-<section class="portfolio-group" aria-labelledby="project-group-3"><h2 id="project-group-3">Applied ML &amp; optimization</h2>
-<article class="project-detail" id="delivery-shift-optimization"><p class="project-detail__kind">Optimization · Client work</p><h3>Delivery and shift optimization for a fast-food chain</h3><div class="project-detail__body"><p>Built a SimPy simulation of the delivery process (order assignment and delivery times) to model the current state. Calculated hourly driver targets from order distributions, then assigned full- and part-time shifts with a Gurobi model that minimizes the gap between target and assigned drivers. The new shifts were validated in the simulation before the live test. <mark class="todo">[result: e.g. delivery time or late deliveries before → after]</mark></p></div>
-<p class="project-detail__stack">Python · SimPy · Gurobi · SQL</p>
-</article>
-<article class="project-detail" id="energy-imbalance-prediction"><p class="project-detail__kind">ML in production · Client work</p><h3>Day-ahead energy imbalance direction prediction</h3><div class="project-detail__body"><p>Predicts the hourly system imbalance direction for the next day for an energy company, using public EPİAŞ Transparency Platform data. Neural network in PyTorch, deployed on Databricks with weekly retraining and an automated prediction email to the customer. <mark class="todo">[result: e.g. accuracy vs. baseline, how long it ran]</mark></p></div>
-<p class="project-detail__stack">PyTorch · Databricks · SQL · Power BI</p>
-</article>
-</section>
-<section class="portfolio-group" aria-labelledby="project-group-4"><h2 id="project-group-4">Embedded ML</h2>
-<article class="project-detail" id="occupancy-detection"><p class="project-detail__kind">TinyML</p><h3>Occupancy detection on a microcontroller</h3><div class="project-detail__body"><p>On-device occupancy classifier, compared across TensorFlow Lite and Neuton AI.</p></div>
-<p class="project-detail__stack">TensorFlow Lite · Neuton AI</p>
-<a class="project-detail__link" href="https://github.com/pelinbalci/Tinyml_Occupancy_Detection" target="_blank" rel="noopener">GitHub ↗</a>
-</article>
-<article class="project-detail" id="audio-motion-classifiers"><p class="project-detail__kind">TinyML</p><h3>Audio and motion classifiers</h3><div class="project-detail__body"><p>Two embedded classifiers built end-to-end with Edge Impulse, with write-ups covering audio and motion classification. <a href="https://pelinbalci.com/tinyml/2022/01/01/Motion-Classifier.html">Motion classifier write-up</a></p></div>
-<p class="project-detail__stack">Edge Impulse</p>
-<a class="project-detail__link" href="https://pelinbalci.com/tinyml/2022/01/17/Audio-Classifier.html" target="_blank" rel="noopener">Write-ups ↗</a>
-</article>
-</section>
-<section class="portfolio-group" aria-labelledby="project-group-5"><h2 id="project-group-5">Notebooks &amp; tutorials</h2>
-<article class="project-detail" id="quantization-notebook"><p class="project-detail__kind">Notebook · Model optimization</p><h3>Quantization</h3><div class="project-detail__body"><p>Interactive experiments with model quantization in PyTorch and TensorFlow. Explore the implementations and run the notebook to follow the workflow.</p></div>
-<p class="project-detail__stack">PyTorch · TensorFlow</p>
-<a class="project-detail__link" href="https://github.com/pelinbalci/LLM_Notebooks/blob/main/Quantization.ipynb" target="_blank" rel="noopener">View notebook ↗</a>
-</article>
-<article class="project-detail" id="deep-dream-notebook"><p class="project-detail__kind">Notebook · Feature visualization</p><h3>Deep Dream from Scratch</h3><div class="project-detail__body"><p>Explore how neural networks respond to visual features through a Deep Dream implementation in PyTorch. The notebook walks through feature visualization and the image optimization process.</p></div>
-<p class="project-detail__stack">Python · PyTorch</p>
-<a class="project-detail__link" href="https://github.com/pelinbalci/deep-dream/blob/main/deep_dream_tutorial.ipynb" target="_blank" rel="noopener">View notebook ↗</a>
-</article>
-<article class="project-detail" id="gpu-requirements-notebook"><p class="project-detail__kind">Notebook · LLM systems</p><h3>GPU requirements for fine-tuning</h3><div class="project-detail__body"><p>Calculate GPU memory components for full fine-tuning, LoRA and QLoRA, and compare the requirements across models and training approaches.</p></div>
-<p class="project-detail__stack">Full fine-tuning · LoRA · QLoRA</p>
-<a class="project-detail__link" href="https://github.com/pelinbalci/SLM-FineTune/blob/main/Part_10_GPU_Requirement.ipynb" target="_blank" rel="noopener">View notebook ↗</a>
-</article>
-</section>
-<!-- PROJECT-CATALOG:END -->
-            <section class="portfolio-contact" aria-label="Contact">
-                <h2>Discuss a project</h2>
-                <p><a href="https://www.linkedin.com/in/pelin-balci/">Connect on LinkedIn</a> or <a href="cv.html#projects">view the CV project index</a>.</p>
+        <div class="container">
+            <!-- Header Section -->
+            <section style="text-align: center; margin-bottom: 3rem;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Projects</h1>
+                <p style="font-size: 1.25rem; color: var(--text-secondary);">
+                    Experiments, implementations, and real-world applications
+                </p>
+            </section>
+
+            <!-- Featured Project -->
+            <section style="max-width: 900px; margin: 0 auto 4rem;">
+                <div style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); padding: 3rem; border-radius: var(--radius-lg); color: white; position: relative; overflow: hidden;">
+                    <div style="position: relative; z-index: 1;">
+                        <span style="display: inline-block; padding: 0.25rem 0.75rem; background-color: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600; margin-bottom: 1rem;">FEATURED</span>
+                        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Tiny AI World</h2>
+                        <p style="font-size: 1.125rem; margin-bottom: 1.5rem; opacity: 0.9; line-height: 1.6;">
+                            An interactive platform for organizing and visualizing learning materials.
+                            Built with D3.js, this project demonstrates the power of connected knowledge and visual learning. Thanks to Claude and ChatGPT.
+                        </p>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                            <span style="padding: 0.25rem 0.75rem; background-color: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 0.875rem;">D3.js</span>
+                            <span style="padding: 0.25rem 0.75rem; background-color: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 0.875rem;">JavaScript</span>
+                            <span style="padding: 0.25rem 0.75rem; background-color: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 0.875rem;">GitHub Pages</span>
+                        </div>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="index.html" style="padding: 0.75rem 1.5rem; background-color: white; color: var(--accent-primary); border-radius: var(--radius-md); text-decoration: none; font-weight: 600;">
+                                View Project
+                            </a>
+                            <a href="https://github.com/pelinbalci/pelinbalci.github.io" target="_blank" style="padding: 0.75rem 1.5rem; background-color: rgba(255,255,255,0.2); color: white; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; border: 2px solid white;">
+                                GitHub Repo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Grid -->
+            <section style="max-width: 1200px; margin: 0 auto;">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center;">My Awesome Projects</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem;">
+
+                    <!-- Project Card Template (EXPLI) -->
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;">
+                        <!-- Project Image Placeholder -->
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            ✨
+                        </div>
+
+                        <!-- Project Content -->
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
+                                <a href="#" style="color: var(--text-primary); text-decoration: none;">Expli</a>
+                            </h3>
+                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                                Expli is an AI-powered explanation assistant designed to transform complex text, images,
+                                and audio into gentle, easy-to-understand insights. It offers personalized learning modes
+                                tailored to your specific needs, ranging from simple analogies for beginners to rigorous
+                                technical formulations with professional math rendering for engineers.
+                            </p>
+
+                            <!-- Tech Tags -->
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Frontend: React 19 & TypeScript</span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">AI Engine: gemini-3-flash-preview & gemini-2.5-flash-preview-tts</span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Math Rendering: KaTeX </span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Web APIs: Web Audio API and MediaRecorder API </span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Build & Deployment: Netlify </span>
+                            </div>
+
+                            <!-- Project Links -->
+                            <div style="display: flex; gap: 1rem;">
+                                <a href="https://expli.netlify.app/" style="color: var(--accent-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none;">
+                                    Live Demo →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card Template (MOVIE RECOMMENDATION) -->
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            🎬
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
+                                <a href="https://pelinbalci-movierecommendation.streamlit.app/" style="color: var(--text-primary); text-decoration: none;">Movie Recommendation System</a>
+                            </h3>
+                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                                A personalized movie recommendation engine using collaborative filtering with matrix factorization. Rate movies you've seen and get tailored suggestions based on learned preferences.
+                            </p>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Python</span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">TensorFlow</span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Streamlit</span>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <a href="https://pelinbalci-movierecommendation.streamlit.app/" style="color: var(--accent-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none;">
+                                    Live Demo →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Project Card Template (EASY OCR) -->
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;">
+                        <!-- Project Image Placeholder -->
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            🤖
+                        </div>
+
+                        <!-- Project Content -->
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
+                                <a href="#" style="color: var(--text-primary); text-decoration: none;">Easy OCR</a>
+                            </h3>
+                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                                This project aims to use EasyOCR to detect the text in the images. It is deployed to
+                                HuggingFace Space and the UI is designed with Streamlit.
+                            </p>
+
+                            <!-- Tech Tags -->
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Python</span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Streamlit</span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">EasyOCR</span>
+                            </div>
+
+                            <!-- Project Links -->
+                            <div style="display: flex; gap: 1rem;">
+                                <a href="https://huggingface.co/spaces/pelinbalci/easyocr" style="color: var(--accent-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none;">
+                                    Live Demo →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card Template (LANGUAGE DETECTION) -->
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            📊
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
+                                <a href="#" style="color: var(--text-primary); text-decoration: none;">Language Detection</a>
+                            </h3>
+                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                                I've learned how to use HuggingFace and Streamlit with this project. It is a simple language detection UI.
+                            </p>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Python</span>
+                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Streamlit</span>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <a href="https://huggingface.co/spaces/pelinbalci/LanguageDetection" style="color: var(--accent-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none;">
+                                    Live Demo →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </section>
+
+            <!-- Colab Notebooks Section -->
+            <section style="max-width: 900px; margin: 4rem auto;">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center;">Google Colab Notebooks</h2>
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                    Interactive tutorials and experiments you can run in your browser
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+
+                    <!-- Colab Link Example -->
+                    <div style="background-color: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">Quantization</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Quantization with PyTorch and TensorFlow</p>
+                        </div>
+                        <a href="https://github.com/pelinbalci/LLM_Notebooks/blob/main/Quantization.ipynb" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background-color: #F9AB00; color: #1a1a1a; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; white-space: nowrap;">
+                            Open in Colab
+                        </a>
+                    </div>
+
+
+                    <!-- Deep Dream Notebook -->
+                    <div style="background-color: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">Deep Dream from Scratch</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Understanding how neural networks "see" through feature visualization with PyTorch</p>
+                        </div>
+                        <a href="https://github.com/pelinbalci/deep-dream/blob/main/deep_dream_tutorial.ipynb" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background-color: #F9AB00; color: #1a1a1a; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; white-space: nowrap;">
+                            Open in Colab
+                        </a>
+                    </div>
+
+                    <!-- GPU Requirements Notebook -->
+                    <div style="background-color: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">GPU Requirement for Fine-tuning</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Calculate the components for Full Fine-tuning, LoRA and QLoRA. Compare the models.</p>
+                        </div>
+                        <a href="https://github.com/pelinbalci/SLM-FineTune/blob/main/Part_10_GPU_Requirement.ipynb" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background-color: #F9AB00; color: #1a1a1a; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; white-space: nowrap;">
+                            Open in Colab
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section style="max-width: 600px; margin: 4rem auto; text-align: center; padding: 2rem; background-color: var(--bg-secondary); border-radius: var(--radius-lg);">
+                <h2 style="margin-bottom: 1rem;">Reach me</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                    if you have any questions about my projects!
+                </p>
+                <a href="https://www.linkedin.com/in/pelin-balci/" style="display: inline-block; padding: 0.75rem 2rem; background-color: var(--accent-primary); color: white; border-radius: var(--radius-md); text-decoration: none; font-weight: 600;">
+                    Linkedin ->
+                </a>
             </section>
         </div>
     </main>
