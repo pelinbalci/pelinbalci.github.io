@@ -5,7 +5,7 @@ Everything on `cv.html` comes from the files in this folder. You never edit `cv.
 **After any change, run:**
 
 ```bash
-python generate-cv-data.py --cv-only
+python generate-data.py
 ```
 
 Then commit and push as usual.
@@ -18,7 +18,7 @@ Then commit and push as usual.
 | Overview → Selected work (4 cards) | `featured.md` |
 | Overview → Focus areas | `focus.md` |
 | Experience tab | `experience/*.md` — one file per role |
-| CV project summaries + main Projects page details | `projects.md` |
+| Projects tab | `projects.md` |
 | Public work tab | `public-work/*.md` — one file per item |
 | Education tab | `education.md` |
 | Photos | `images/` |
@@ -27,36 +27,11 @@ Then commit and push as usual.
 
 1. Copy `public-work/_TEMPLATE.md` and rename it, e.g. `2026-10-pydata-talk.md`.
 2. Fill in the lines at the top. Set `draft: false` when it's ready.
-3. Run `python generate-cv-data.py`.
+3. Run `python generate-data.py`.
 
 ## Adding a role
 
 Copy one file in `experience/`. Older roles get `earlier: true` and show as a single line.
-
-## Updating projects in one place
-
-Edit `projects.md`; do not edit the generated catalog in `projects.html`.
-
-```markdown
-## Project name
-id: permanent-project-link
-summary: A few words describing the project
-group: Applications & tools
-kind: Personal project
-stack: Python · Tools used
-link: Open app
-url: https://example.com/
-
-Write the full project description here. Add paragraphs, lists and links as needed.
-```
-
-- The CV shows the title, short `summary`, and a Details link to `projects.html#permanent-project-link`.
-- The main Projects page shows the full description, technologies and external link.
-- Keep `id` unchanged when renaming a project so existing links keep working.
-- Use `cv: false` to show a project or notebook only on the main Projects page.
-- Use `group` to organize the main page. Entries retain their Markdown order within each group.
-- Leave `url` empty for projects without a public demo or repository; their descriptions remain accessible.
-- Run `python generate-cv-data.py --cv-only` to update both pages. Without `--cv-only`, the script also rebuilds notes.
 
 ## Placeholders and preview
 

@@ -3,10 +3,8 @@
 
 1. Notes:  notes/*.md  ->  assets/data/notes.json  (knowledge graph, search, note pages)
 2. CV:     cv/**/*.md  ->  assets/data/cv.json     (cv.html)
-3. Projects: cv/projects.md -> generated catalog in projects.html
 
-Run from the repository root: python generate-cv-data.py
-To update only the CV and project catalog: python generate-cv-data.py --cv-only
+Run from the repository root:  python generate-data.py
 No extra packages needed. If the ``markdown`` package is installed it is used;
 otherwise a small built-in converter handles headings, lists, code blocks,
 bold/italic, inline code and links.
@@ -14,7 +12,6 @@ bold/italic, inline code and links.
 
 from __future__ import annotations
 
-import argparse
 import ast
 import json
 import re
@@ -367,81 +364,6 @@ def cv_experience() -> List[Dict[str, Any]]:
     return items
 
 
-def cv_projects() -> List[Dict[str, Any]]:
-    path = CV_DIR / "projects.md"
-    if not path.exists():
-        return []
-    _, body = read_file(path)
-    _, sections = split_sections(body)
-    projects = []
-    seen_ids = set()
-    for section in sections:
-        meta = section["meta"]
-        project_id = s(meta.get("id")) or re.sub(
-            r"[^a-z0-9]+", "-", section["heading"].lower()
-        ).strip("-")
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", project_id):
-            raise ValueError(f"Invalid project id: {project_id!r}; use lowercase words separated by hyphens")
-        if project_id in seen_ids:
-            raise ValueError(f"Duplicate project id: {project_id}")
-        seen_ids.add(project_id)
-        item = {
-            "id": project_id,
-            "title": mark_todos(escape(section["heading"])),
-            "html": md(section["text"]),
-            "in_cv": meta.get("cv") is not False,
-        }
-        for field in ("kind", "stack", "link", "url", "summary", "group"):
-            item[field] = s(meta.get(field))
-        item["summary"] = item["summary"] or item["kind"]
-        projects.append(item)
-    return projects
-
-
-def render_project_catalog(projects: List[Dict[str, Any]]) -> str:
-    groups: Dict[str, List[Dict[str, Any]]] = {}
-    for project in projects:
-        groups.setdefault(project["group"] or "Projects", []).append(project)
-    parts = ['<nav class="portfolio-nav" aria-label="Project categories">']
-    for index, name in enumerate(groups, 1):
-        parts.append(f'<a href="#project-group-{index}">{escape(name)}</a>')
-    parts.append('</nav>')
-    for index, (name, items) in enumerate(groups.items(), 1):
-        parts.append(
-            f'<section class="portfolio-group" aria-labelledby="project-group-{index}">'
-            f'<h2 id="project-group-{index}">{escape(name)}</h2>'
-        )
-        for project in items:
-            parts.append(
-                f'<article class="project-detail" id="{project["id"]}">'
-                f'<p class="project-detail__kind">{escape(project["kind"])}</p>'
-                f'<h3>{project["title"]}</h3>'
-                f'<div class="project-detail__body">{project["html"]}</div>'
-            )
-            if project["stack"]:
-                parts.append(f'<p class="project-detail__stack">{escape(project["stack"])}</p>')
-            if project["url"] and not project["url"].lstrip().startswith("["):
-                parts.append(
-                    f'<a class="project-detail__link" href="{escape(project["url"], quote=True)}" '
-                    f'target="_blank" rel="noopener">{escape(project["link"] or "Open")} ↗</a>'
-                )
-            parts.append('</article>')
-        parts.append('</section>')
-    return "\n".join(parts)
-
-
-def write_project_catalog(projects: List[Dict[str, Any]]) -> None:
-    path = Path("projects.html")
-    source = path.read_text(encoding="utf-8")
-    start = "<!-- PROJECT-CATALOG:START -->"
-    end = "<!-- PROJECT-CATALOG:END -->"
-    if source.count(start) != 1 or source.count(end) != 1:
-        raise ValueError("projects.html must contain exactly one project catalog marker pair")
-    before, rest = source.split(start, 1)
-    _, after = rest.split(end, 1)
-    path.write_text(before + start + "\n" + render_project_catalog(projects) + "\n" + end + after, encoding="utf-8")
-
-
 def cv_public_work() -> List[Dict[str, Any]]:
     folder = CV_DIR / "public-work"
     items = []
@@ -481,7 +403,7 @@ def collect_cv() -> Dict[str, Any]:
         "featured": cv_section_file("featured.md", ["label"]),
         "focus": cv_section_file("focus.md", ["tools"]),
         "experience": cv_experience(),
-        "projects": cv_projects(),
+        "projects": cv_section_file("projects.md", ["kind", "stack", "link", "url"]),
         "work": cv_public_work(),
         "education": cv_section_file("education.md", []),
     }
@@ -499,24 +421,19 @@ def write_json(path: Path, payload: Dict[str, Any]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cv-only", action="store_true", help="Update the CV and project catalog without rebuilding notes")
-    args = parser.parse_args()
-    if NOTES_DIR.exists() and not args.cv_only:
+    if NOTES_DIR.exists():
         notes = collect_notes()
         write_json(OUTPUT_PATH, notes)
         print(f"Wrote {OUTPUT_PATH} with {len(notes['nodes'])} nodes and {len(notes['links'])} links")
-    elif not args.cv_only:
+    else:
         print("notes/ not found - skipped notes", file=sys.stderr)
 
     if CV_DIR.exists():
         cv = collect_cv()
-        write_project_catalog(cv["projects"])
         write_json(CV_OUTPUT_PATH, cv)
         live = sum(1 for w in cv["work"] if not w["draft"])
         print(f"Wrote {CV_OUTPUT_PATH}: {len(cv['experience'])} roles, "
               f"{len(cv['projects'])} projects, {len(cv['work'])} public-work items ({live} live)")
-        print(f"Updated projects.html with {len(cv['projects'])} project details")
     else:
         print("cv/ not found - skipped CV", file=sys.stderr)
 

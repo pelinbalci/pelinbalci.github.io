@@ -1,5 +1,5 @@
 // CV page renderer.
-// Reads assets/data/cv.json (built by generate-cv-data.py from the cv/ folder)
+// Reads assets/data/cv.json (built by generate-data.py from the cv/ folder)
 // and fills cv.html. You should not need to edit this file to update the CV.
 
 (function () {
@@ -153,15 +153,22 @@
 
     // ---- projects -----------------------------------------------------------
     function renderProjects(list) {
-        var projects = (list || []).filter(function (p) { return p.in_cv !== false; });
-        $('projectList').innerHTML = projects.map(function (p) {
-            return '<article class="project">' +
-                '<div class="project__heading">' +
+        $('projectList').innerHTML = (list || []).map(function (p) {
+            var link = '';
+            if (!isPlaceholder(p.url)) {
+                link = '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.link || 'Open') + ' ↗</a>';
+            } else if (preview) {
+                link = text(p.url || '[link]');
+            }
+            return '<article class="project row">' +
+                '<p class="row__aside">' + text(p.kind) + '</p>' +
+                '<div class="row__main">' +
                 '<h2>' + p.title + '</h2>' +
-                '<a href="projects.html#' + esc(p.id) + '" aria-label="Details: ' +
-                esc(p.title.replace(/<[^>]+>/g, '')) + '">Details →</a>' +
-                '</div><p class="project__summary">' + text(p.summary || p.kind) + '</p>' +
-                '</article>';
+                '<div class="prose">' + p.html + '</div>' +
+                '<div class="project__foot">' +
+                (p.stack ? '<span class="mono-line">' + text(p.stack) + '</span>' : '') +
+                link +
+                '</div></div></article>';
         }).join('') || '<p class="empty">No projects yet.</p>';
     }
 
@@ -326,6 +333,6 @@
         .catch(function (err) {
             console.error('CV data could not be loaded:', err);
             $('cvStatus').innerHTML = 'Could not load the CV data. If you are the site owner, run ' +
-                '<code>python generate-cv-data.py --cv-only</code> and push <code>assets/data/cv.json</code>.';
+                '<code>python generate-data.py</code> and push <code>assets/data/cv.json</code>.';
         });
 })();
