@@ -365,36 +365,42 @@ def cv_experience() -> List[Dict[str, Any]]:
 
 
 def cv_public_work() -> List[Dict[str, Any]]:
-    folder = CV_DIR / "public-work"
+    path = CV_DIR / "public-work.md"
+
+    if not path.exists():
+        return []
+
+    _, body = read_file(path)
+    _, sections = split_sections(body)
+
     items = []
-    for path in sorted(folder.glob("*.md")) if folder.exists() else []:
-        if path.name.startswith("_"):
-            continue
-        try:
-            meta, body = read_file(path)
-        except Exception as exc:
-            print(f"Skipping cv/public-work/{path.name}: {exc}", file=sys.stderr)
-            continue
+
+    for section in sections:
+        meta = section["meta"]
         url = s(meta.get("url"))
         yt = YOUTUBE_ID.search(url)
+
         items.append({
-            "id": path.stem,
+            "id": s(meta.get("id")) or section["heading"],
             "date": s(meta.get("date")),
             "type": s(meta.get("type")) or "post",
-            "title": s(meta.get("title")),
+            "title": section["heading"],
             "role": s(meta.get("role")),
             "org": s(meta.get("org")),
             "url": url,
             "link_label": s(meta.get("link_label")) or "Open",
             "image": s(meta.get("image")),
-            "thumbnail": f"https://img.youtube.com/vi/{yt.group(1)}/hqdefault.jpg" if yt else "",
+            "thumbnail": (
+                f"https://img.youtube.com/vi/{yt.group(1)}/hqdefault.jpg"
+                if yt else ""
+            ),
             "featured": meta.get("featured") is True,
             "draft": meta.get("draft") is True,
-            "html": md(body),
+            "html": md(section["text"]),
         })
+
     items.sort(key=lambda x: x["date"], reverse=True)
     return items
-
 
 def collect_cv() -> Dict[str, Any]:
     return {
