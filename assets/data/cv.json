@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-13T21:04:59Z",
+  "generated_at": "2026-12-14T20:47:04Z",
   "profile": {
     "name": "Pelin Balcı",
     "title": "Senior Lead Machine Learning Engineer",
-    "meta": "Istanbul · 10+ years · MSc Industrial Engineering, Bilkent",
+    "meta": "Istanbul · 13+ years · MSc Industrial Engineering, Bilkent",
     "email": "balci.pelin@gmail.com",
-    "summary_html": "<p>I design and ship production ML systems — currently a multi-agent RAG platform with knowledge graphs at Beko. An operations-research background shapes how I work: clear objectives, honest evaluation, and systems that hold up under real constraints.</p>",
+    "summary_html": "<p>I design and build production machine learning systems, with a focus on generative AI, model development, and ML \ninfrastructure. At Beko, I lead the development of a multi-agent AI platform on AWS. My background in operations \nresearch and industrial engineering shapes how I approach complex engineering problems.</p>",
     "links": [
       {
         "label": "LinkedIn",
@@ -81,7 +81,7 @@
       "location": "Istanbul",
       "stack": "AWS ECS · Neptune · Qdrant · LLM evaluation · GNNs",
       "earlier": false,
-      "html": "<p>Lead R&amp;D of a production chatbot built on a multi-agent RAG architecture, deployed on AWS.</p>\n<ul>\n<li>Designed the hybrid retrieval layer — knowledge graph (Amazon Neptune) alongside vector search (Qdrant) — so agents can answer questions pure vector retrieval missed. <mark class=\"todo\">[outcome]</mark></li>\n<li>Built the evaluation and monitoring pipeline used to benchmark models and retrieval changes before release. <mark class=\"todo\">[outcome]</mark></li>\n<li>Ran LLM fine-tuning and quantization experiments to meet quality targets within latency and hardware limits. <mark class=\"todo\">[result]</mark></li>\n<li>Explored multimodal learning and graph neural networks for the next iteration of the system.</li>\n</ul>"
+      "html": "<p>Lead R&amp;D of a production chatbot built on a multi-agent RAG architecture, deployed on AWS.\n- Designed the hybrid retrieval layer — knowledge graph (Amazon Neptune) alongside vector search (Qdrant) — so agents can answer questions pure vector retrieval missed. <mark class=\"todo\">[outcome]</mark>\n- Built the evaluation and monitoring pipeline used to benchmark models and retrieval changes before release. <mark class=\"todo\">[outcome]</mark>\n- Ran LLM fine-tuning and quantization experiments to meet quality targets within latency and hardware limits. <mark class=\"todo\">[result]</mark>\n- Explored multimodal learning and graph neural networks for the next iteration of the system.</p>"
     },
     {
       "title": "SabancıDx",
@@ -146,71 +146,466 @@
   ],
   "projects": [
     {
-      "title": "Information extraction from pathology reports",
-      "html": "<p>Structuring free-text pathology reports with NLP. <mark class=\"todo\">[dataset, method, headline result]</mark></p>",
-      "kind": "Research · NLP",
-      "stack": "Transformers · NER",
-      "link": "Paper",
-      "url": "https://drive.google.com/file/d/1l9rPr03DtO9mIvyQzE9H3jETMRFofcw/view"
+      "title": "OpenModelKit",
+      "html": "<p>I narrowed 500 Hugging Face repositories to 39 candidates using task, language, license and adoption criteria. I then defined how to compare tool calling, structured output, latency and deployment requirements.</p>",
+      "kind": "Model selection",
+      "stack": "Hugging Face · Open-weight LLMs",
+      "link": "Explore the shortlist",
+      "url": "https://openmodelkit.netlify.app/"
     },
     {
-      "title": "Delivery and shift optimization for a fast-food chain",
-      "html": "<p>Built a SimPy simulation of the delivery process (order assignment and delivery times) to model the current state. Calculated hourly driver targets from order distributions, then assigned full- and part-time shifts with a Gurobi model that minimizes the gap between target and assigned drivers. The new shifts were validated in the simulation before the live test. <mark class=\"todo\">[result: e.g. delivery time or late deliveries before → after]</mark></p>",
-      "kind": "Optimization · Client work",
+      "title": "Small language model fine-tuning and quantization",
+      "html": "<p>I ran supervised fine-tuning experiments on models ranging from 0.5B to 7B parameters. I documented the steps from training to quantization so others could reproduce the workflow.</p>",
+      "kind": "Model training",
+      "stack": "Qwen2.5 · Phi-4-mini · DeepSeek-R1-Distill · GGUF",
+      "link": "View on GitHub",
+      "url": "https://github.com/pelinbalci/SLM-FineTune"
+    },
+    {
+      "title": "Distributed training on two GPUs",
+      "html": "<p>I explored how to split training across two L4 GPUs using ZeRO-2 to partition gradients and optimizer states.</p>",
+      "kind": "ML systems",
+      "stack": "PyTorch Lightning · DeepSpeed ZeRO-2 · NVIDIA L4",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Pathology report quality checker",
+      "html": "<p>I built a reusable skill for checking the quality of pathology reports and tested local inference with Mistral 7B for privacy-sensitive settings. I presented the work at ECDP 2026.</p>\n<p><a href=\"https://reportskill.patoloji.dev/\">Project website</a> · <a href=\"https://github.com/patolojiAI/pathology-report-checker-skill\">Source code</a></p>",
+      "kind": "Clinical NLP · ECDP 2026",
+      "stack": "Claude Skills · Mistral 7B · Ollama",
+      "link": "Try the demo",
+      "url": "https://huggingface.co/spaces/patolojiai/pathology-report-checker-skill"
+    },
+    {
+      "title": "Information extraction from pathology reports",
+      "html": "<p>We compared BERT-based named entity recognition with GPT-based extraction to turn semi-structured pathology reports into structured clinical data. We presented the results as a poster at ECDP 2024.</p>",
+      "kind": "Clinical NLP · ECDP 2024",
+      "stack": "BERT · Named entity recognition · GPT",
+      "link": "View the research",
+      "url": "https://drive.google.com/file/d/1l9rPr03DtO9mIvyQzE9H3jETMRFoNfcw/view"
+    },
+    {
+      "title": "Expli",
+      "html": "<p>I built an assistant that explains text, images and audio in different ways depending on how the reader prefers to learn.</p>",
+      "kind": "Interactive app",
+      "stack": "Multimodal AI",
+      "link": "Try Expli",
+      "url": "https://expli.netlify.app/"
+    },
+    {
+      "title": "Movie recommendation",
+      "html": "<p>I used collaborative filtering to recommend films based on patterns in viewers’ preferences. I deployed the recommender as an interactive Streamlit app.</p>",
+      "kind": "Interactive app",
+      "stack": "Python · Streamlit · Collaborative filtering",
+      "link": "Try the recommender",
+      "url": "https://pelinbalci-movierecommendation.streamlit.app/"
+    },
+    {
+      "title": "Pelin Notes Chat",
+      "html": "<p>I built a chatbot that retrieves relevant passages from my technical notes to answer questions. GitHub Actions automates deployment to Hugging Face Spaces.</p>",
+      "kind": "Retrieval-augmented generation",
+      "stack": "Sentence Transformers · Groq · Gradio · GitHub Actions",
+      "link": "Chat with my notes",
+      "url": "https://huggingface.co/spaces/pelinbalci/pelin-notes-chat"
+    },
+    {
+      "title": "Tiny AI World",
+      "html": "<p>I turned my Markdown notes into an interactive knowledge graph. Readers can follow connections between topics and explore related notes.</p>",
+      "kind": "Knowledge visualization",
+      "stack": "D3.js · Python · GitHub Pages",
+      "link": "View on GitHub",
+      "url": "https://github.com/pelinbalci/pelinbalci.github.io"
+    },
+    {
+      "title": "Occupancy detection on a microcontroller",
+      "html": "<p>I compared two approaches to running an occupancy classifier on a microcontroller.</p>",
+      "kind": "TinyML",
+      "stack": "TensorFlow Lite · Neuton AI",
+      "link": "View on GitHub",
+      "url": "https://github.com/pelinbalci/Tinyml_Occupancy_Detection"
+    },
+    {
+      "title": "Audio classification",
+      "html": "<p>I built an embedded audio classifier and documented the training workflow in Edge Impulse.</p>",
+      "kind": "TinyML",
+      "stack": "Edge Impulse",
+      "link": "Read the walkthrough",
+      "url": "https://pelinbalci.com/tinyml/2022/01/17/Audio-Classifier.html"
+    },
+    {
+      "title": "Motion classification",
+      "html": "<p>I trained a classifier to recognize motion patterns from sensor data and documented the steps in Edge Impulse.</p>",
+      "kind": "TinyML",
+      "stack": "Edge Impulse",
+      "link": "Read the walkthrough",
+      "url": "https://pelinbalci.com/tinyml/2022/01/01/Motion-Classifier.html"
+    },
+    {
+      "title": "EasyOCR",
+      "html": "<p>I built a demo that extracts text from images using optical character recognition.</p>",
+      "kind": "Interactive app",
+      "stack": "EasyOCR · Hugging Face Spaces",
+      "link": "Extract text",
+      "url": "https://huggingface.co/spaces/pelinbalci/easyocr"
+    },
+    {
+      "title": "Language detection",
+      "html": "<p>I deployed a small app that identifies the language of a text sample.</p>",
+      "kind": "Interactive app",
+      "stack": "NLP · Hugging Face Spaces",
+      "link": "Try the detector",
+      "url": "https://huggingface.co/spaces/pelinbalci/LanguageDetection"
+    },
+    {
+      "title": "Visual recognition with convolutional neural networks",
+      "html": "<p>I collected my coursework on convolutional neural networks for image recognition in a public repository.</p>",
+      "kind": "Coursework",
+      "stack": "Stanford CS231n",
+      "link": "View on GitHub",
+      "url": "https://github.com/pelinbalci/Standford_CS231n"
+    },
+    {
+      "title": "Brabant Water demand prediction",
+      "html": "<p>My water demand forecasting entry earned third prize at the 7th JADS Data Challenge Week in 2019.</p>",
+      "kind": "Data challenge",
+      "stack": "Forecasting · JADS",
+      "link": "Visit JADS",
+      "url": "https://www.jads.nl/"
+    },
+    {
+      "title": "Fire station locations in Ankara",
+      "html": "<p>I compared Ankara’s existing fire station locations with sites selected by an optimization model. I presented the research at the International IIE Conference in 2013.</p>",
+      "kind": "MSc research",
+      "stack": "Facility location · Mathematical optimization",
+      "link": "Read the thesis",
+      "url": "http://repository.bilkent.edu.tr/handle/11693/16920"
+    },
+    {
+      "title": "Multi-agent assistant for AI project discovery",
+      "html": "<p>I designed and deployed an assistant for technical teams across 13 countries. A supervisor routes questions to agents that search project records, retrieve images and help engineers explore new ideas. A validation step checks graph answers and triggers fallback retrieval when needed.</p>",
+      "kind": "Work · Arçelik Global",
+      "stack": "AWS ECS · Amazon Neptune · Qdrant · FastAPI",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Language model evaluation and monitoring",
+      "html": "<p>I built a 500-question benchmark to compare open-weight and proprietary models on graph query execution and answer validation. I traced failures and measured latency under concurrent requests.</p>",
+      "kind": "Work · Arçelik Global",
+      "stack": "Langfuse · Knowledge graphs · Load testing",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Energy optimization for industrial HVAC",
+      "html": "<p>I designed a training environment, reward function and policy training pipeline to explore how an air handling unit could use less energy.</p>",
+      "kind": "Work · SabancıDx",
+      "stack": "Reinforcement learning",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Product matching for automated web tests",
+      "html": "<p>I combined OCR and language models to extract product attributes from unstructured content and identify similar products for automated tests.</p>",
+      "kind": "Work · SabancıDx",
+      "stack": "GPT · OCR",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Graduation speech preparation",
+      "html": "<p>I developed a GPT workflow that helped compile material for Güler Sabancı’s 2023 Sabancı University graduation speech.</p>",
+      "kind": "Work · SabancıDx",
+      "stack": "Azure OpenAI",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Delivery simulation and driver scheduling",
+      "html": "<p>I simulated order assignment and delivery times for a fast-food chain. I estimated hourly driver needs and optimized full-time and part-time shifts to match them. I tested the schedules in simulation before a live trial.</p>",
+      "kind": "Work · SabancıDx",
       "stack": "Python · SimPy · Gurobi · SQL",
       "link": "",
       "url": ""
     },
     {
-      "title": "Day-ahead energy imbalance direction prediction",
-      "html": "<p>Predicts the hourly system imbalance direction for the next day for an energy company, using public EPİAŞ Transparency Platform data. Neural network in PyTorch, deployed on Databricks with weekly retraining and an automated prediction email to the customer. <mark class=\"todo\">[result: e.g. accuracy vs. baseline, how long it ran]</mark></p>",
-      "kind": "ML in production · Client work",
+      "title": "Day-ahead electricity imbalance forecasting",
+      "html": "<p>I used public EPİAŞ data to predict the direction of electricity system imbalance for each hour of the next day. The pipeline retrained weekly and emailed forecasts to the customer automatically.</p>",
+      "kind": "Work · SabancıDx",
       "stack": "PyTorch · Databricks · SQL · Power BI",
       "link": "",
       "url": ""
     },
     {
-      "title": "Occupancy detection on a microcontroller",
-      "html": "<p>On-device occupancy classifier, compared across TensorFlow Lite and Neuton AI.</p>",
-      "kind": "TinyML",
-      "stack": "TensorFlow Lite · Neuton AI",
-      "link": "GitHub",
-      "url": "https://github.com/pelinbalci/Tinyml_Occupancy_Detection"
+      "title": "Reducing production breakage risk",
+      "html": "<p>I modeled breakage risk and recommended process settings that minimized predicted risk. I also set up scheduled retraining for the models.</p>",
+      "kind": "Work · SabancıDx",
+      "stack": "XGBoost · Linear models · MLOps",
+      "link": "",
+      "url": ""
     },
     {
-      "title": "Audio and motion classifiers",
-      "html": "<p>Two embedded classifiers built end-to-end with Edge Impulse, with write-ups.</p>",
-      "kind": "TinyML",
-      "stack": "Edge Impulse",
-      "link": "Write-ups",
-      "url": "https://pelinbalci.com/tinyml/2022/01/17/Audio-Classifier.html"
+      "title": "Retail demand forecasting",
+      "html": "<p>I developed a retail demand forecasting model and took it into production.</p>",
+      "kind": "Work · SabancıDx",
+      "stack": "Time series · Production ML",
+      "link": "",
+      "url": ""
     },
     {
-      "title": "Movie recommendation",
-      "html": "<p>Recommender system deployed as an interactive web app.</p>",
-      "kind": "Live app",
-      "stack": "Python · Streamlit",
-      "link": "Open app",
-      "url": "https://pelinbalci-movierecommendation.streamlit.app/"
+      "title": "Office air quality monitoring",
+      "html": "<p>I validated sensor readings, monitored office air quality and evaluated options for running models on the device.</p>",
+      "kind": "Work · SabancıDx",
+      "stack": "IoT · Python · Power BI · TinyML",
+      "link": "",
+      "url": ""
     },
     {
-      "title": "EasyOCR and language detection",
-      "html": "<p>Two Hugging Face Spaces for text extraction and language identification.</p>",
-      "kind": "Live app",
-      "stack": "Hugging Face Spaces",
-      "link": "Spaces",
-      "url": "https://huggingface.co/pelinbalci"
+      "title": "Digital advertising experiments",
+      "html": "<p>I designed sampling plans and statistical tests for advertising campaigns and automated reporting on algorithm performance.</p>",
+      "kind": "Work · Adphorus / Sojern",
+      "stack": "A/B testing · Facebook API · Python · SQL",
+      "link": "",
+      "url": ""
     },
     {
-      "title": "Tiny AI World",
-      "html": "<p>Interactive knowledge graph of my learning notes, generated from Markdown.</p>",
-      "kind": "This site",
-      "stack": "D3.js · Python · GitHub Pages",
-      "link": "GitHub",
-      "url": "https://github.com/pelinbalci/pelinbalci.github.io"
+      "title": "Power generation planning",
+      "html": "<p>I worked with the IT team to build a tool for comparing long-term power generation plans across scenarios.</p>",
+      "kind": "Work · Enerjisa Trading",
+      "stack": "Mathematical optimization · Simulation",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Commodity portfolio risk and pricing",
+      "html": "<p>I helped design mark-to-market reporting and analyzed customer demand, market risk and currency exposure to support pricing and hedging decisions.</p>",
+      "kind": "Work · Enerjisa Sales",
+      "stack": "Mark-to-market valuation · Demand analysis",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Workforce planning for software projects",
+      "html": "<p>I used statistical analysis to support staffing plans and tracked risks and schedules for software projects.</p>",
+      "kind": "Work · MilSOFT",
+      "stack": "Statistical analysis · Project management",
+      "link": "",
+      "url": ""
     }
   ],
-  "work": [],
+  "work": [
+    {
+      "id": "Knowledge Usage: RAG, Knowledge Graphs & Skills",
+      "date": "2026-10-03",
+      "type": "talk",
+      "title": "Knowledge Usage: RAG, Knowledge Graphs & Skills",
+      "role": "Speaker",
+      "org": "MultiGroup Community",
+      "url": "https://www.youtube.com/watch?v=OCUUuZPu6Lk",
+      "link_label": "Watch the webinar",
+      "image": "",
+      "thumbnail": "https://img.youtube.com/vi/OCUUuZPu6Lk/hqdefault.jpg",
+      "featured": true,
+      "draft": false,
+      "html": "<p>I discussed when to retrieve documents, when to query a knowledge graph and when to give an AI assistant a reusable skill.</p>"
+    },
+    {
+      "id": "A Skill for Large Language Models to Evaluate Pathology Report Quality",
+      "date": "2026-06-19",
+      "type": "talk",
+      "title": "A Skill for Large Language Models to Evaluate Pathology Report Quality",
+      "role": "Oral presenter",
+      "org": "European Congress on Digital Pathology (ECDP 2026), Graz",
+      "url": "https://github.com/patolojiAI/pathology-report-checker-skill",
+      "link_label": "View the code",
+      "image": "",
+      "thumbnail": "",
+      "featured": true,
+      "draft": false,
+      "html": "<p>I built a workflow that checks pathology reports using a reusable quality-control skill. I also tested local inference with Mistral 7B and Ollama for settings where patient data needs to stay on site.</p>\n<p><a href=\"https://reportskill.patoloji.dev/\">Project website</a> · <a href=\"https://huggingface.co/spaces/patolojiai/pathology-report-checker-skill\">Try the Hugging Face demo</a></p>"
+    },
+    {
+      "id": "AI Revolution",
+      "date": "2026-05",
+      "type": "talk",
+      "title": "AI Revolution",
+      "role": "Guest speaker",
+      "org": "Bahçeşehir University",
+      "url": "",
+      "link_label": "Open",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": ""
+    },
+    {
+      "id": "StaffML",
+      "date": "2026",
+      "type": "oss",
+      "title": "StaffML",
+      "role": "Contributor",
+      "org": "Harvard Edge / MLSysBook",
+      "url": "https://github.com/harvard-edge/cs249r_book#-staffml-contributors",
+      "link_label": "View contributors",
+      "image": "",
+      "thumbnail": "",
+      "featured": true,
+      "draft": false,
+      "html": "<p>I reviewed technical material and suggested improvements to StaffML, an open-source resource for machine learning systems interviews.</p>"
+    },
+    {
+      "id": "Oxford Machine Learning Summer School",
+      "date": "2025",
+      "type": "teaching",
+      "title": "Oxford Machine Learning Summer School",
+      "role": "Teaching assistant",
+      "org": "OxML",
+      "url": "",
+      "link_label": "Open",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": ""
+    },
+    {
+      "id": "IoT Line Fair ’24",
+      "date": "2024-05",
+      "type": "talk",
+      "title": "IoT Line Fair ’24",
+      "role": "Speaker",
+      "org": "EESTEC LC Istanbul, Istanbul Technical University",
+      "url": "https://www.linkedin.com/posts/activity-7202683696594825216-Ny_Y",
+      "link_label": "View the event post",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": ""
+    },
+    {
+      "id": "CaseBilkent ’24",
+      "date": "2024-02",
+      "type": "talk",
+      "title": "CaseBilkent ’24",
+      "role": "Speaker",
+      "org": "Operational Research Club, Bilkent University",
+      "url": "https://www.linkedin.com/posts/activity-7163899326665113600-unSq",
+      "link_label": "View the event post",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": ""
+    },
+    {
+      "id": "Information Extraction from Semi-Structured Pathology Reports",
+      "date": "2024",
+      "type": "talk",
+      "title": "Information Extraction from Semi-Structured Pathology Reports",
+      "role": "Poster presenter",
+      "org": "20th European Congress on Digital Pathology (ECDP 2024)",
+      "url": "https://drive.google.com/file/d/1l9rPr03DtO9mIvyQzE9H3jETMRFoNfcw/view",
+      "link_label": "View the research",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": "<p>We compared BERT-based named entity recognition with GPT-based approaches for extracting structured clinical information from pathology reports.</p>"
+    },
+    {
+      "id": "Data Science",
+      "date": "2023-12",
+      "type": "talk",
+      "title": "Data Science",
+      "role": "Speaker",
+      "org": "IEEE Robotics and Automation Society, Dokuz Eylül University",
+      "url": "https://www.linkedin.com/posts/activity-7139872223221256192-pJUV",
+      "link_label": "View the event post",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": ""
+    },
+    {
+      "id": "International Women’s Day",
+      "date": "2021-03",
+      "type": "talk",
+      "title": "International Women’s Day",
+      "role": "Speaker",
+      "org": "PyLadies Ankara",
+      "url": "https://www.youtube.com/watch?v=4nn1MFwKdqo",
+      "link_label": "Watch the recording",
+      "image": "",
+      "thumbnail": "https://img.youtube.com/vi/4nn1MFwKdqo/hqdefault.jpg",
+      "featured": false,
+      "draft": false,
+      "html": ""
+    },
+    {
+      "id": "Brabant Water Demand Prediction",
+      "date": "2019",
+      "type": "Award",
+      "title": "Brabant Water Demand Prediction",
+      "role": "Third prize",
+      "org": "JADS 7th Data Challenge Week",
+      "url": "https://www.jads.nl/",
+      "link_label": "Visit JADS",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": ""
+    },
+    {
+      "id": "Advanced Data Analytics",
+      "date": "2018",
+      "type": "Award",
+      "title": "Advanced Data Analytics",
+      "role": "Third prize",
+      "org": "Data Scientist Track, Sabancı University",
+      "url": "https://www.sabanciuniv.edu/en/data-analytics",
+      "link_label": "View the program",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": ""
+    },
+    {
+      "id": "Analysis of Locations of Existing Fire Stations in Ankara in Comparison to Optimized Locations",
+      "date": "2013-06",
+      "type": "talk",
+      "title": "Analysis of Locations of Existing Fire Stations in Ankara in Comparison to Optimized Locations",
+      "role": "Conference presenter",
+      "org": "International IIE Conference, Istanbul",
+      "url": "http://repository.bilkent.edu.tr/handle/11693/16920",
+      "link_label": "Read the MSc thesis",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": "<p>I presented research with B. Tansel comparing Ankara’s existing fire station locations with alternatives identified \nthrough mathematical optimization.</p>"
+    },
+    {
+      "id": "Aya",
+      "date": "",
+      "type": "volunteer",
+      "title": "Aya",
+      "role": "Contributor and mentor",
+      "org": "Aya multilingual language model community",
+      "url": "",
+      "link_label": "Open",
+      "image": "",
+      "thumbnail": "",
+      "featured": false,
+      "draft": false,
+      "html": "<p>AYA is an organization committed to helping those impacted by the devastating earthquake in Kahramanmaraş. I have worked \nas a lead on data labeling for NER and Intent Classification Models.</p>"
+    }
+  ],
   "education": [
     {
       "title": "Degrees",
