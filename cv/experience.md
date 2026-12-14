@@ -3,85 +3,56 @@
 ## Senior Lead Machine Learning Engineer
 org: Arçelik Global (Beko Corporate)
 start: 2024
-end: present
-location: Istanbul
-stack: AWS ECS · Neptune · Qdrant · LLM evaluation · GNNs
-earlier: false
+end: Present
 
-Lead R&D of a production chatbot built on a multi-agent RAG architecture, deployed on AWS.
-- Designed the hybrid retrieval layer — knowledge graph (Amazon Neptune) alongside vector search (Qdrant) — so agents can answer questions pure vector retrieval missed. [outcome]
-- Built the evaluation and monitoring pipeline used to benchmark models and retrieval changes before release. [outcome]
-- Ran LLM fine-tuning and quantization experiments to meet quality targets within latency and hardware limits. [result]
-- Explored multimodal learning and graph neural networks for the next iteration of the system.
+- Designed and deployed a multi-agent AI assistant on AWS to help technical teams across 13 countries find and reuse existing AI projects.
+- Built a 500-question benchmark to compare open-weight and proprietary language models on knowledge graph queries and answer validation.
+- Used Langfuse traces and concurrent load tests to investigate retrieval failures and measure response times.
 
-## SabancıDx
-org: Data Scientist → Senior Data Scientist → Lead Data Scientist / ML Engineer
+## Lead Data Scientist / Machine Learning Engineer
+org: SabancıDx
 start: 2020
-end: 2023
-location: Istanbul
-stack: PyTorch · XGBoost · Azure OpenAI · Databricks · Gurobi · SimPy · SQL · Power BI
-earlier: false
+end: 2024
 
-### Lead · 2023
-- Reinforcement learning for air-handling-unit energy optimization. [result]
-- Azure OpenAI GPT system compiling keynote speech content.
-- Web and app automation with NLP and GPT models.
+- Advanced from Data Scientist to Senior Data Scientist and then Lead Data Scientist.
+- Developed forecasting and optimization models for clients in manufacturing, retail and energy.
+- Deployed models to production and automated retraining and forecast delivery.
+- Designed a reinforcement learning framework for industrial HVAC energy optimization.
 
-### Senior · 2022
-- Retail demand prediction, taken from model to production. [result]
-
-### Data Scientist · 2020 — 2022
-- **Delivery and shift optimization** for a fast-food chain: SimPy simulation of the delivery process plus a Gurobi shift model, validated in simulation before the live test. [result]
-- **Day-ahead energy imbalance prediction**: PyTorch model on public EPİAŞ data, deployed on Databricks with weekly retraining and automated delivery to the customer. [result]
-- **Production breakage prediction**: recommended process parameters that minimize breakage (XGBoost, linear models), and built the MLOps setup for scheduled retraining and faster analysis. [result]
-- IoT air-quality product for offices: sensor data validation and evaluation of TinyML options on the device.
-
-## Sr. Data Analyst
-org: Adphorus (Sojern)
+## Senior Data Analyst
+org: Adphorus (a Sojern company)
 start: 2019
 end: 2020
-location: 
-stack: 
-earlier: true
 
-A/B test design (sampling, statistical tests) for Facebook ad campaigns, and automated algorithm-performance reporting (Facebook API, Python, SQL).
+- Designed A/B tests to evaluate digital advertising campaigns, including sample selection and statistical analysis.
+- Automated reporting on advertising algorithm performance using Python, SQL and the Facebook API.
 
 ## Commodity Portfolio Management Specialist
 org: Enerjisa Sales
 start: 2017
 end: 2019
-location: 
-stack: 
-earlier: true
 
-Co-designed the mark-to-market reporting system with IT; hedging strategies, customer demand analysis and risk-adjusted energy pricing.
+- Analyzed customer demand, market risk and currency exposure to inform electricity pricing and hedging decisions.
+- Co-designed a mark-to-market reporting system with the IT team.
 
 ## Portfolio Optimization Specialist
 org: Enerjisa Trading
 start: 2015
 end: 2017
-location: 
-stack: 
-earlier: true
 
-Co-designed a power generation optimization tool with IT; long-term generation planning and simulation, and delta-hedging P&L.
+- Developed a planning tool with the IT team to compare long-term power generation scenarios using optimization and simulation.
+- Analyzed profit and loss from hedging strategies.
 
 ## Project Management Specialist
 org: MilSOFT Software Technologies
 start: 2013
 end: 2015
-location: 
-stack: 
-earlier: true
 
-Software project management in a CMMI Level 5 organization (Agile/Scrum), risk management and statistical HR planning.
+- Tracked software project schedules and risks and used statistical analysis to support workforce planning.
 
 ## Teaching Assistant
-org: Bilkent University, Industrial Engineering
+org: Bilkent University, Department of Industrial Engineering
 start: 2010
 end: 2012
-location: 
-stack: 
-earlier: true
 
-Teaching and academic support in the Industrial Engineering Department.
+- Supported undergraduate industrial engineering courses while completing an MSc at Bilkent University.

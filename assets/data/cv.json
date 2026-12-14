@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T20:52:19Z",
+  "generated_at": "2026-12-14T21:01:06Z",
   "profile": {
     "name": "Pelin Balcı",
     "title": "Senior Lead Machine Learning Engineer",
@@ -77,31 +77,31 @@
       "title": "Senior Lead Machine Learning Engineer",
       "org": "Arçelik Global (Beko Corporate)",
       "start": "2024",
-      "end": "present",
-      "location": "Istanbul",
-      "stack": "AWS ECS · Neptune · Qdrant · LLM evaluation · GNNs",
+      "end": "Present",
+      "location": "",
+      "stack": "",
       "earlier": false,
-      "html": "<p>Lead R&amp;D of a production chatbot built on a multi-agent RAG architecture, deployed on AWS.\n- Designed the hybrid retrieval layer — knowledge graph (Amazon Neptune) alongside vector search (Qdrant) — so agents can answer questions pure vector retrieval missed. <mark class=\"todo\">[outcome]</mark>\n- Built the evaluation and monitoring pipeline used to benchmark models and retrieval changes before release. <mark class=\"todo\">[outcome]</mark>\n- Ran LLM fine-tuning and quantization experiments to meet quality targets within latency and hardware limits. <mark class=\"todo\">[result]</mark>\n- Explored multimodal learning and graph neural networks for the next iteration of the system.</p>"
+      "html": "<ul>\n<li>Designed and deployed a multi-agent AI assistant on AWS to help technical teams across 13 countries find and reuse existing AI projects.</li>\n<li>Built a 500-question benchmark to compare open-weight and proprietary language models on knowledge graph queries and answer validation.</li>\n<li>Used Langfuse traces and concurrent load tests to investigate retrieval failures and measure response times.</li>\n</ul>"
     },
     {
-      "title": "SabancıDx",
-      "org": "Data Scientist → Senior Data Scientist → Lead Data Scientist / ML Engineer",
+      "title": "Lead Data Scientist / Machine Learning Engineer",
+      "org": "SabancıDx",
       "start": "2020",
-      "end": "2023",
-      "location": "Istanbul",
-      "stack": "PyTorch · XGBoost · Azure OpenAI · Databricks · Gurobi · SimPy · SQL · Power BI",
+      "end": "2024",
+      "location": "",
+      "stack": "",
       "earlier": false,
-      "html": "<h3>Lead · 2023</h3>\n<ul>\n<li>Reinforcement learning for air-handling-unit energy optimization. <mark class=\"todo\">[result]</mark></li>\n<li>Azure OpenAI GPT system compiling keynote speech content.</li>\n<li>Web and app automation with NLP and GPT models.</li>\n</ul>\n<h3>Senior · 2022</h3>\n<ul>\n<li>Retail demand prediction, taken from model to production. <mark class=\"todo\">[result]</mark></li>\n</ul>\n<h3>Data Scientist · 2020 — 2022</h3>\n<ul>\n<li><strong>Delivery and shift optimization</strong> for a fast-food chain: SimPy simulation of the delivery process plus a Gurobi shift model, validated in simulation before the live test. <mark class=\"todo\">[result]</mark></li>\n<li><strong>Day-ahead energy imbalance prediction</strong>: PyTorch model on public EPİAŞ data, deployed on Databricks with weekly retraining and automated delivery to the customer. <mark class=\"todo\">[result]</mark></li>\n<li><strong>Production breakage prediction</strong>: recommended process parameters that minimize breakage (XGBoost, linear models), and built the MLOps setup for scheduled retraining and faster analysis. <mark class=\"todo\">[result]</mark></li>\n<li>IoT air-quality product for offices: sensor data validation and evaluation of TinyML options on the device.</li>\n</ul>"
+      "html": "<ul>\n<li>Advanced from Data Scientist to Senior Data Scientist and then Lead Data Scientist.</li>\n<li>Developed forecasting and optimization models for clients in manufacturing, retail and energy.</li>\n<li>Deployed models to production and automated retraining and forecast delivery.</li>\n<li>Designed a reinforcement learning framework for industrial HVAC energy optimization.</li>\n</ul>"
     },
     {
-      "title": "Sr. Data Analyst",
-      "org": "Adphorus (Sojern)",
+      "title": "Senior Data Analyst",
+      "org": "Adphorus (a Sojern company)",
       "start": "2019",
       "end": "2020",
       "location": "",
       "stack": "",
-      "earlier": true,
-      "html": "<p>A/B test design (sampling, statistical tests) for Facebook ad campaigns, and automated algorithm-performance reporting (Facebook API, Python, SQL).</p>"
+      "earlier": false,
+      "html": "<ul>\n<li>Designed A/B tests to evaluate digital advertising campaigns, including sample selection and statistical analysis.</li>\n<li>Automated reporting on advertising algorithm performance using Python, SQL and the Facebook API.</li>\n</ul>"
     },
     {
       "title": "Commodity Portfolio Management Specialist",
@@ -110,8 +110,8 @@
       "end": "2019",
       "location": "",
       "stack": "",
-      "earlier": true,
-      "html": "<p>Co-designed the mark-to-market reporting system with IT; hedging strategies, customer demand analysis and risk-adjusted energy pricing.</p>"
+      "earlier": false,
+      "html": "<ul>\n<li>Analyzed customer demand, market risk and currency exposure to inform electricity pricing and hedging decisions.</li>\n<li>Co-designed a mark-to-market reporting system with the IT team.</li>\n</ul>"
     },
     {
       "title": "Portfolio Optimization Specialist",
@@ -120,8 +120,8 @@
       "end": "2017",
       "location": "",
       "stack": "",
-      "earlier": true,
-      "html": "<p>Co-designed a power generation optimization tool with IT; long-term generation planning and simulation, and delta-hedging P&amp;L.</p>"
+      "earlier": false,
+      "html": "<ul>\n<li>Developed a planning tool with the IT team to compare long-term power generation scenarios using optimization and simulation.</li>\n<li>Analyzed profit and loss from hedging strategies.</li>\n</ul>"
     },
     {
       "title": "Project Management Specialist",
@@ -130,18 +130,18 @@
       "end": "2015",
       "location": "",
       "stack": "",
-      "earlier": true,
-      "html": "<p>Software project management in a CMMI Level 5 organization (Agile/Scrum), risk management and statistical HR planning.</p>"
+      "earlier": false,
+      "html": "<ul>\n<li>Tracked software project schedules and risks and used statistical analysis to support workforce planning.</li>\n</ul>"
     },
     {
       "title": "Teaching Assistant",
-      "org": "Bilkent University, Industrial Engineering",
+      "org": "Bilkent University, Department of Industrial Engineering",
       "start": "2010",
       "end": "2012",
       "location": "",
       "stack": "",
-      "earlier": true,
-      "html": "<p>Teaching and academic support in the Industrial Engineering Department.</p>"
+      "earlier": false,
+      "html": "<ul>\n<li>Supported undergraduate industrial engineering courses while completing an MSc at Bilkent University.</li>\n</ul>"
     }
   ],
   "projects": [
