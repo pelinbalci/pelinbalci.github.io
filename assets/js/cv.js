@@ -8,14 +8,13 @@
     var TABS = ['overview', 'experience', 'projects', 'work', 'education'];
     var TYPE_LABELS = {
         video: 'Video', talk: 'Talk', oss: 'Open source', volunteer: 'Volunteering',
-        teaching: 'Teaching', post: 'Writing'
+        post: 'Writing'
     };
     var FILTERS = [
         { id: 'all', label: 'All', types: null },
         { id: 'talks', label: 'Talks & videos', types: ['talk', 'video'] },
         { id: 'oss', label: 'Open source', types: ['oss'] },
         { id: 'volunteer', label: 'Volunteering', types: ['volunteer'] },
-        { id: 'teaching', label: 'Teaching', types: ['teaching'] },
         { id: 'writing', label: 'Writing', types: ['post'] }
     ];
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

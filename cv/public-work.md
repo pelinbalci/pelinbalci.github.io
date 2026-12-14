@@ -46,7 +46,7 @@ I reviewed technical material and suggested improvements to StaffML, an open-sou
 
 ## Oxford Machine Learning Summer School
 date: 2025
-type: teaching
+type: volunteer
 role: Teaching assistant
 org: OxML
 
