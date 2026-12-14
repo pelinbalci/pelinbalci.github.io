@@ -340,18 +340,18 @@ def cv_section_file(name: str, fields: List[str]) -> List[Dict[str, Any]]:
 
 
 def cv_experience() -> List[Dict[str, Any]]:
-    folder = CV_DIR / "experience"
+    path = CV_DIR / "experience.md"
+    _, body = read_file(path)
+    _, sections = split_sections(body)
+    if not sections:
+        raise ValueError("Expected ## headings in cv/experience.md")
+
     items = []
-    for path in sorted(folder.glob("*.md")) if folder.exists() else []:
-        if path.name.startswith("_"):
-            continue
-        try:
-            meta, body = read_file(path)
-        except Exception as exc:
-            print(f"Skipping cv/experience/{path.name}: {exc}", file=sys.stderr)
-            continue
+    for section in sections:
+        meta = section["meta"]
+        body = section["text"]
         items.append({
-            "title": s(meta.get("title")),
+            "title": section["heading"],
             "org": s(meta.get("org")),
             "start": s(meta.get("start")),
             "end": s(meta.get("end")),
