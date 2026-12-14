@@ -153,7 +153,14 @@
 
     // ---- projects -----------------------------------------------------------
     function renderProjects(list) {
-        $('projectList').innerHTML = (list || []).map(function (p) {
+        var personal = [], work = [];
+        (list || []).forEach(function (p) {
+            if (/^Work · /.test(p.kind || '')) {
+                work.push(Object.assign({}, p, {kind: p.kind.slice(7)}));
+            } else personal.push(p);
+        });
+        function rows(items) {
+            return items.map(function (p) {
             var link = '';
             if (!isPlaceholder(p.url)) {
                 link = '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.link || 'Open') + ' ↗</a>';
@@ -169,8 +176,25 @@
                 (p.stack ? '<span class="mono-line">' + text(p.stack) + '</span>' : '') +
                 link +
                 '</div></div></article>';
-        }).join('') || '<p class="empty">No projects yet.</p>';
+        }).join('');
+        }
+        var html = personal.length ? '<section><h2 class="label">Personal Projects (' + personal.length + ')</h2>' + rows(personal) + '</section>' : '';
+        if (work.length) {
+            html += '<details id="workProjects" style="margin-top:2rem"><summary class="label" style="cursor:pointer;display:list-item;padding:1rem 0">Work Projects (' + work.length + ')</summary>' + rows(work) + '</details>';
+        }
+        $('projectList').innerHTML = html || '<p class="empty">No projects yet.</p>';
     }
+
+    var expandForPrint = false;
+    window.addEventListener('beforeprint', function () {
+        var block = $('workProjects');
+        if (block && !block.open) { expandForPrint = true; block.open = true; }
+    });
+    window.addEventListener('afterprint', function () {
+        var block = $('workProjects');
+        if (block && expandForPrint) block.open = false;
+        expandForPrint = false;
+    });
 
     // ---- public work --------------------------------------------------------
     function renderFilters() {
