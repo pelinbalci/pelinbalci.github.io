@@ -81,8 +81,30 @@ date: 2023-12
 type: talk
 role: Speaker
 org: IEEE Robotics and Automation Society, Dokuz Eylül University
-url: https://www.linkedin.com/posts/activity-7139872223221256192-pJUV
-link_label: View the event post
+url: https://www.youtube.com/watch?v=ma_BkOaglNs
+link_label: Watch the talk
+
+[View the event post](https://www.linkedin.com/posts/activity-7139872223221256192-pJUV)
+
+## Large Language Model – Inference
+date: 2023
+type: video
+role: Creator
+org: YouTube · 9 min 51 sec
+url: https://www.youtube.com/watch?v=byRgzRCRSvw
+link_label: Watch on YouTube
+
+I use code to compare zero-shot, one-shot and few-shot prompting.
+
+## Large Language Model – Configurations
+date: 2023
+type: video
+role: Creator
+org: YouTube · 4 min 32 sec
+url: https://www.youtube.com/watch?v=KbUPOJ8Fmzs
+link_label: Watch on YouTube
+
+I explain how inference settings such as temperature affect the output of a language model.
 
 ## International Women’s Day
 date: 2021-03
@@ -127,3 +149,4 @@ org: Aya multilingual language model community
 
 AYA is an organization committed to helping those impacted by the devastating earthquake in Kahramanmaraş. I have worked 
 as a lead on data labeling for NER and Intent Classification Models.
+

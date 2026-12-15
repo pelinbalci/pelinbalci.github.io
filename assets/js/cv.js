@@ -12,7 +12,8 @@
     };
     var FILTERS = [
         { id: 'all', label: 'All', types: null },
-        { id: 'talks', label: 'Talks & videos', types: ['talk', 'video'] },
+        { id: 'talks', label: 'Talks', types: ['talk'] },
+        { id: 'videos', label: 'Videos', types: ['video'] },
         { id: 'oss', label: 'Open source', types: ['oss'] },
         { id: 'volunteer', label: 'Volunteering', types: ['volunteer'] },
         { id: 'writing', label: 'Writing', types: ['post'] }
@@ -236,7 +237,7 @@
 
             return '<article class="work">' +
                 '<div class="work__body">' +
-                '<p class="work__meta">' + fmtDate(w.date) + ' · ' + esc(TYPE_LABELS[w.type] || w.type) + draftFlag(w) + '</p>' +
+                '<p class="work__meta">' + (w.date ? fmtDate(w.date) + ' · ' : '') + esc(TYPE_LABELS[w.type] || w.type) + draftFlag(w) + '</p>' +
                 '<h3>' + text(w.title) + '</h3>' +
                 '<p class="work__role"><strong>' + text(w.role) + '</strong>' + (w.org ? ' · ' + text(w.org) : '') + '</p>' +
                 (w.html ? '<div class="prose">' + w.html + '</div>' : '') +
@@ -359,3 +360,4 @@
                 '<code>python generate-data.py</code> and push <code>assets/data/cv.json</code>.';
         });
 })();
+
