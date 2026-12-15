@@ -1,0 +1,27 @@
+/* Append to assets/css/cv.css */
+@media screen {
+  #experienceList .job {
+    display: block;
+    position: relative;
+    padding: 25px 0;
+  }
+  #experienceList .job:first-child { padding-top: 0; }
+  #experienceList .row__aside {
+    float: right;
+    margin: 3px 0 4px 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  #experienceList .job h2 { font-size: 19px; line-height: 1.4; }
+  #experienceList .job__org { clear: both; margin: 3px 0 10px; font-size: 15px; }
+  #experienceList .job .prose p {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0 0 8px;
+    max-width: 85ch;
+  }
+  #experienceList .job .prose p:last-child { margin-bottom: 0; }
+  @media (max-width: 680px) {
+    #experienceList .row__aside { float: none; margin: 0 0 4px; }
+  }
+}
