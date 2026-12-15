@@ -12,105 +12,46 @@
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
 
-    <style>
-        .note-card {
-            background-color: var(--bg-secondary);
-            padding: 1.5rem;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-        }
-
-        .note-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 16px var(--shadow);
-        }
-
-        .note-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-        }
-
-        .note-category-badge {
-            padding: 0.25rem 0.75rem;
-            color: white;
-            border-radius: var(--radius-sm);
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .note-date {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        .note-title {
-            font-size: 1.25rem;
-            margin-bottom: 0.75rem;
-            color: var(--text-primary);
-        }
-
-        .note-title a {
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-
-        .note-title a:hover {
-            color: var(--accent-primary);
-        }
-
-        .note-description {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 1rem;
-            font-size: 0.875rem;
-        }
-
-        .note-tags {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-
-        .note-tag {
-            padding: 0.125rem 0.5rem;
-            background-color: var(--bg-tertiary);
-            border-radius: var(--radius-sm);
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        .note-link {
-            color: var(--accent-primary);
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-decoration: none;
-        }
-
-        .add-note-placeholder {
-            background-color: var(--bg-secondary);
-            padding: 1.5rem;
-            border-radius: var(--radius-lg);
-            border: 2px dashed var(--border-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 250px;
-            text-align: center;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 3rem;
-            color: var(--text-secondary);
-        }
-    </style>
+<style>
+.nav{flex-wrap:wrap}
+#archive{max-width:1150px;margin:auto;padding:0 5% 80px;box-sizing:content-box;--line:var(--border-color);--muted:var(--text-secondary);--ink:var(--text-primary);--paper:var(--bg-primary);--soft:var(--bg-secondary);color:var(--ink)}
+#archive :is(button,input,select){font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-width:0}
+#archive :is(button,select){cursor:pointer}
+#intro{display:flex;align-items:center;justify-content:space-between;padding:42px 0 32px;gap:16px}
+#intro h1{font-size:clamp(36px,4vw,52px);letter-spacing:-.05em;line-height:1.2;margin:0 0 12px}
+#intro p,#archive small,#archive time,#archive output{color:var(--muted)}
+#intro a{display:grid;justify-items:center;text-decoration:none;color:var(--accent-primary);font-size:14px;font-weight:600}
+#intro svg{width:180px;height:68px}
+#layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:5%;border-top:1px solid var(--line);padding-top:30px}
+#topics{display:flex;flex-direction:column;gap:5px}
+#archive #topics button{display:flex;align-items:center;gap:10px;border-color:transparent;font-size:15px;padding:10px}
+#topics span{margin-left:auto;font-size:13px;opacity:.8}
+#archive #topics button:hover,.entry:hover{background:var(--soft)}
+#archive #topics [aria-pressed=true]{background:color-mix(in srgb,var(--accent-primary) 13%,var(--paper));font-weight:650}
+#archive i{width:10px;height:10px;border-radius:50%;background:var(--dot);display:inline-block;flex:none}
+#archive h2,#summary{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:10px 10px 16px}
+#tools,#summary,.meta{display:flex;align-items:center;gap:12px}
+#tools label{flex:1;position:relative;min-width:0}
+#tools svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+#archive #query{width:100%;padding-left:42px}
+#archive #sort{font-size:14px;height:45px}
+#archive #summary{margin:24px 0 8px;justify-content:space-between}
+#archive #reset{border:none;padding:0;color:var(--accent-primary);letter-spacing:0}
+.entry{display:block;padding:20px 6px;border-top:1px solid var(--line);color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.meta{font-size:13px;gap:8px;font-weight:550}
+.meta time{margin-left:auto;font-weight:400}
+.entry h3{font-size:21px;line-height:1.35;letter-spacing:-.025em;margin:6px 0}
+.entry b{float:right;font-weight:400;color:var(--accent-primary)}
+.entry p{font-size:15px;line-height:1.55;color:var(--muted);max-width:78ch}
+.entry small{display:block;margin-top:8px;font-size:13px;word-spacing:3px}
+@media(max-width:820px){
+#layout{display:block;padding-top:12px}#topics{flex-flow:row wrap;margin-bottom:20px}
+#archive #topics button{font-size:13px;padding:5px 8px;border-color:var(--line);gap:6px}
+#intro{display:block;padding:26px 0 16px}#intro svg{display:none}#intro a{display:inline-block;margin-top:8px}
+#archive h2{display:none}#tools{gap:6px}#archive #sort{padding:5px;font-size:13px}
+#archive #query{font-size:16px;height:45px}.entry h3{font-size:19px}
+}
+</style>
 </head>
 <body>
     <!-- Header -->
@@ -130,299 +71,75 @@
             </div>
         </div>
     </header>
-
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="container">
-            <!-- Header Section -->
-            <section style="text-align: center; margin-bottom: 3rem;">
-                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">All Notes</h1>
-                <p style="font-size: 1.25rem; color: var(--text-secondary);">
-                    Browse all learning materials and resources
-                </p>
-            </section>
-
-            <!-- Filter/Sort Controls -->
-            <section style="max-width: 800px; margin: 0 auto 2rem;">
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
-                    <select id="sortSelect" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background-color: var(--bg-primary); color: var(--text-primary);">
-                        <option value="recent">Most Recent</option>
-                        <option value="title">Title (A-Z)</option>
-                        <option value="category">Category</option>
-                    </select>
-
-                    <select id="categoryFilter" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background-color: var(--bg-primary); color: var(--text-primary);">
-                        <option value="all">All Categories</option>
-                        <option value="deep-learning">Deep Learning</option>
-                        <option value="edge-ml">Edge ML</option>
-                        <option value="machine-learning">Machine Learning</option>
-                        <option value="genai">Generative AI</option>
-                        <option value="visualization">Visualization</option>
-                        <option value="conference">Conference</option>
-                    </select>
-                </div>
-            </section>
-
-            <!-- Notes Grid -->
-            <section style="max-width: 1200px; margin: 0 auto;">
-                <div id="notesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
-                    <div class="loading">
-                        <div class="spinner"></div>
-                        <p>Loading notes...</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Call to Action -->
-            <section style="max-width: 600px; margin: 3rem auto; text-align: center; padding: 2rem; background-color: var(--bg-secondary); border-radius: var(--radius-lg);">
-                <h2 style="margin-bottom: 1rem;">Explore the Knowledge Graph</h2>
-                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
-                    See how all these topics connect in an interactive visualization
-                </p>
-                <a href="index.html" style="display: inline-block; padding: 0.75rem 2rem; background-color: var(--accent-primary); color: white; border-radius: var(--radius-md); text-decoration: none; font-weight: 600;">
-                    View Graph
-                </a>
-            </section>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Tiny AI World. Free and Open Source.!!!</p>
-            <p>
-                <a href="https://github.com/yourusername/yourusername.github.io" target="_blank">GitHub</a> •
-                <a href="LICENSE">License</a> •
-                <a href="about.html">About</a>
-            </p>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="assets/js/theme.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script>
-        const FALLBACK_COLORS = {
-            'deep-learning': '#ec4899',      // Pink - stands out
-            'edge-ml': '#3b82f6',            // Blue - classic tech
-            'machine-learning': '#10b981',   // Emerald - fresh green
-            'genai': '#a855f7',              // Purple - AI/futuristic
-            'visualization': '#06b6d4',      // Cyan - data/charts
-            'conference': '#f97316',         // Orange - events/energy
-            'default': '#6b7280'
-        };
-
-        let allNotes = [];
-        let filteredNotes = [];
-        let activeCategoryFilters = new Set();
-        let categoryPalette = {};
-
-        document.addEventListener('categoriesLoaded', (event) => {
-            categoryPalette = buildPalette(event.detail.categories || []);
-            hydrateCategoryFilter();
-            renderNotes();
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            loadNotes();
-
-            document.getElementById('sortSelect').addEventListener('change', filterAndSort);
-            document.getElementById('categoryFilter').addEventListener('change', onCategorySelectChange);
-
-            document.addEventListener('categoryFilterChange', (event) => {
-                const incomingFilters = new Set(event.detail.activeFilters || []);
-                syncFromExternalFilters(incomingFilters);
-            });
-        });
-
-        async function loadNotes() {
-            try {
-                const response = await fetch('/assets/data/notes.json');
-                const data = await response.json();
-                categoryPalette = window.categoryPalette || categoryPalette;
-
-                allNotes = (data.nodes || []).map(note => ({
-                    ...note,
-                    categoryId: normalizeCategoryId(note.category),
-                    categoryLabel: formatCategoryLabel(note.category)
-                }));
-                filteredNotes = [...allNotes];
-                hydrateCategoryFilter();
-                renderNotes();
-            } catch (error) {
-                console.error('Error loading notes:', error);
-                document.getElementById('notesGrid').innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
-                        <p style="color: red; margin-bottom: 1rem;">Error loading notes</p>
-                        <p style="color: var(--text-secondary); font-size: 0.875rem;">
-                            Make sure you've run: <code>python generate-data.py</code>
-                        </p>
-                    </div>
-                `;
-            }
-        }
-
-        function normalizeCategoryId(category) {
-            return (category || '').toString().trim().toLowerCase();
-        }
-
-        function formatCategoryLabel(categoryId) {
-            if (!categoryId) return 'Uncategorized';
-            return normalizeCategoryId(categoryId)
-                .split(/[-_\s]/)
-                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                .join(' ');
-        }
-
-        function buildPalette(categories) {
-            return Object.fromEntries((categories || []).map(cat => [cat.id, cat.color]));
-        }
-
-        function hydrateCategoryFilter() {
-            const selector = document.getElementById('categoryFilter');
-            if (!selector || allNotes.length === 0) return;
-
-            const categories = Array.from(new Set(allNotes.map(note => note.categoryId).filter(Boolean))).sort();
-
-            selector.innerHTML = '<option value="all">All Categories</option>' +
-                categories.map(cat => `<option value="${cat}">${formatCategoryLabel(cat)}</option>`).join('');
-
-            if (activeCategoryFilters.size === 1) {
-                const [onlyCategory] = activeCategoryFilters;
-                selector.value = onlyCategory;
-            } else if (activeCategoryFilters.size === 0) {
-                selector.value = 'all';
-            }
-        }
-
-        function onCategorySelectChange(event) {
-            const value = event.target.value;
-
-            if (value === 'multiple') {
-                // Selection reflects external multi-select, no action
-                return;
-            }
-
-            if (value === 'all') {
-                activeCategoryFilters = new Set();
-            } else {
-                activeCategoryFilters = new Set([value]);
-            }
-
-            if (window.categoryFilter && typeof window.categoryFilter.setFilters === 'function') {
-                window.categoryFilter.setFilters(activeCategoryFilters);
-            } else {
-                filterAndSort();
-            }
-        }
-
-        function syncFromExternalFilters(filters) {
-            const selector = document.getElementById('categoryFilter');
-            activeCategoryFilters = new Set(filters);
-
-            if (!selector) {
-                filterAndSort();
-                return;
-            }
-
-            if (activeCategoryFilters.size === 0) {
-                selector.value = 'all';
-            } else if (activeCategoryFilters.size === 1) {
-                const [first] = activeCategoryFilters;
-                if (![...selector.options].some(option => option.value === first)) {
-                    selector.insertAdjacentHTML('beforeend', `<option value="${first}">${formatCategoryLabel(first)}</option>`);
-                }
-                selector.value = first;
-            } else {
-                if (![...selector.options].some(option => option.value === 'multiple')) {
-                    selector.insertAdjacentHTML('beforeend', '<option value="multiple">Multiple categories selected</option>');
-                }
-                selector.value = 'multiple';
-            }
-
-            filterAndSort();
-        }
-
-        function filterAndSort() {
-            const sortBy = document.getElementById('sortSelect').value;
-            const hasFilters = activeCategoryFilters.size > 0;
-
-            if (hasFilters) {
-                filteredNotes = allNotes.filter(note => activeCategoryFilters.has(note.categoryId));
-            } else {
-                filteredNotes = [...allNotes];
-            }
-
-            switch(sortBy) {
-                case 'title':
-                    filteredNotes.sort((a, b) => a.name.localeCompare(b.name));
-                    break;
-                case 'category':
-                    filteredNotes.sort((a, b) => a.categoryId.localeCompare(b.categoryId));
-                    break;
-                case 'recent':
-                default:
-                    filteredNotes.sort((a, b) => new Date(b.date) - new Date(a.date));
-            }
-
-            renderNotes();
-        }
-
-        function renderNotes() {
-            const grid = document.getElementById('notesGrid');
-
-            if (filteredNotes.length === 0) {
-                grid.innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
-                        <p style="color: var(--text-secondary);">No notes found</p>
-                    </div>
-                `;
-                return;
-            }
-
-            const notesHTML = filteredNotes.map(note => createNoteCard(note)).join('');
-            const placeholderHTML = `
-                <div class="add-note-placeholder">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">📝</div>
-                    <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Add More Notes</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.875rem;">
-                        Create new notes to see them appear here
-                    </p>
-                </div>
-            `;
-
-            grid.innerHTML = notesHTML + placeholderHTML;
-        }
-
-        function getCategoryColor(categoryId) {
-            return categoryPalette[categoryId] || FALLBACK_COLORS[categoryId] || '#6b7280';
-        }
-
-        function createNoteCard(note) {
-            const categoryColor = getCategoryColor(note.categoryId);
-            const tagsHTML = (note.tags && note.tags.length > 0)
-                ? note.tags.map(tag => `<span class="note-tag">${tag}</span>`).join('')
-                : '';
-
-            return `
-                <div class="note-card" onclick="window.location.href='/notes/note.html?id=${note.id}'">
-                    <div class="note-card-header">
-                        <span class="note-category-badge" style="background-color: ${categoryColor};">
-                            ${note.categoryLabel}
-                        </span>
-                        <span class="note-date">📅 ${note.date}</span>
-                    </div>
-                    <h3 class="note-title">
-                        <a href="/notes/note.html?id=${note.id}">${note.name}</a>
-                    </h3>
-                    <p class="note-description">${note.description}</p>
-                    ${tagsHTML ? `<div class="note-tags">${tagsHTML}</div>` : ''}
-                    <a href="/notes/note.html?id=${note.id}" class="note-link">
-                        Read more →
-                    </a>
-                </div>
-            `;
-        }
-    </script>
-</body>
-</html>
+<main id="archive">
+<div id="intro">
+<div><h1>All Notes</h1><p></p></div>
+<a href="index.html"><svg aria-hidden="true" viewBox="0 0 180 68">
+<path d="M9 36L47 13 87 39 128 12 168 36 119 57 87 39 46 55 9 36M47 13L46 55M128 12L119 57" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/>
+<circle cx="9" cy="36" r="6" fill="#06b6d4"/><circle cx="47" cy="13" r="9" fill="#ec4899"/><circle cx="46" cy="55" r="7" fill="#3b82f6"/><circle cx="87" cy="39" r="12" fill="#a855f7"/><circle cx="128" cy="12" r="7" fill="#10b981"/><circle cx="119" cy="57" r="5" fill="#ec4899"/><circle cx="168" cy="36" r="8" fill="#f59e0b"/>
+</svg>View knowledge graph →</a></div>
+<div id="layout">
+<aside><h2>Topics</h2><div id="topics"></div></aside>
+<section aria-label="Notes">
+<div id="tools"><label><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input type="search" id="query" aria-label="Search notes" placeholder="Search notes or tags"></label>
+<select id="sort" aria-label="Sort notes"><option>Newest first</option><option>Oldest first</option><option>Title A–Z</option><option>Category</option></select></div>
+<div id="summary"><output>Loading notes…</output><button hidden id="reset">Clear filters</button></div>
+<div id="results"></div></section></div>
+</main>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(async function(){
+ const $=s=>document.querySelector(s), query=$('#query'), sort=$('#sort'), reset=$('#reset');
+ const make=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
+ const read=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path);return r};
+ const labels=new Map(), active=new Set();
+ const label=k=>labels.get(k)||k.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+ const dot=k=>{const i=make('i');i.style.setProperty('--dot',k?getCategoryColor(k):'var(--accent-primary)');return i};
+ $('#searchBtn').onclick=()=>query.focus();
+ try{
+ const [data,md]=await Promise.all([
+ read('/assets/data/notes.json').then(r=>r.json()),
+ read('assets/data/notes-page.md').then(r=>r.text()).catch(()=>'')]);
+ const intro=md.split(/^## /m)[0].trim().split('\n');
+ if(intro[0].startsWith('# '))$('#intro h1').textContent=intro.shift().slice(2).trim();
+ $('#intro p').textContent=intro.join(' ').trim();
+ for(const [,key,value] of md.matchAll(/^- +([\w-]+): +(.+)$/gm))labels.set(key,value.trim());
+ const notes=data.nodes.map(n=>({...n,category:String(n.category||'misc').trim().toLowerCase(),tags:[...new Set([n.tags].flat().map(t=>String(t??'').trim()).filter(Boolean))]}));
+ const topics=[...new Set([...labels.keys(),...notes.map(n=>n.category)])];
+ const buttons=new Map();
+ for(const k of ['',...topics]){
+ const count=notes.filter(n=>!k||n.category===k).length;if(!count)continue;
+ const button=make('button');button.append(dot(k),k?label(k):'All notes',make('span',count));
+ button.onclick=()=>{if(!k)active.clear();else if(active.has(k))active.delete(k);else active.add(k);render()};
+ buttons.set(k,button);$('#topics').append(button);
+ }
+ function render(){
+ for(const [k,b] of buttons)b.setAttribute('aria-pressed',k?active.has(k):!active.size);
+ const q=query.value.trim().toLowerCase();
+ const rows=notes.filter(n=>(!active.size||active.has(n.category))&&[n.name,n.description,label(n.category),...n.tags].join(' ').toLowerCase().includes(q));
+ const date=n=>Date.parse(n.date)||0;
+ const title=(a,b)=>a.name.localeCompare(b.name,'en');
+ rows.sort([(a,b)=>date(b)-date(a),(a,b)=>date(a)-date(b),title,(a,b)=>label(a.category).localeCompare(label(b.category))||title(a,b)][sort.selectedIndex]);
+ $('main output').textContent=rows.length+(rows.length===1?' note':' notes');
+ reset.hidden=!q&&!active.size;
+ const list=$('#results');list.replaceChildren();
+ if(!rows.length)list.append(make('p','No matching notes. Try another search or clear the filters.'));
+ for(const n of rows){
+ const a=make('a');a.className='entry';a.href='/notes/note.html?id='+encodeURIComponent(n.id);
+ const meta=make('div');meta.className='meta';meta.append(dot(n.category),label(n.category));
+ if(date(n))meta.append(make('time',new Date(date(n)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})));
+ const h=make('h3',n.name);h.prepend(make('b','→'));a.append(meta,h);
+ if(n.description)a.append(make('p',n.description));
+ if(n.tags.length)a.append(make('small',n.tags.map(t=>'#'+t.replace(/\s+/g,'-')).join('   ')));
+ list.append(a);
+ }
+ }
+ query.oninput=sort.onchange=render;
+ reset.onclick=()=>{query.value='';active.clear();render()};
+ document.addEventListener('categoryFilterChange',e=>{active.clear();for(const k of e.detail.activeFilters||[])active.add(k);render()});
+ render();
+ }catch(err){console.error(err);$('main output').textContent='Could not load notes. Please reload.'}
+})();
+</script>
+</body></html>
