@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tiny AI World!! - Interactive Learning Platform for AI, ML, and Data Science">
-    <title>Tiny AI World - Interactive Learning Platform</title>
+    <meta name="description" content="Explore Pelin Balcı’s machine learning portfolio and connected notes on language models, graph neural networks and TinyML.">
+    <title>Pelin Balcı | Machine Learning Projects &amp; Notes · Tiny AI World</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="assets/images/tiny-ai.svg">
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -55,82 +55,49 @@
         /* ==========================================
            CATEGORIES BAR
            ========================================== */
-        .categories-section {
-            background-color: var(--bg-secondary);
-            border-radius: var(--radius-lg);
-            padding: 1rem 1.25rem;
-            border: 1px solid var(--border-color);
-        }
-
         .categories-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.625rem;
-            align-items: center;
+            display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; min-height:46px;
+            padding-bottom:12px; border-bottom:1px solid var(--border-color);
         }
-
-        .category-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: var(--radius-full);
-            border: 2px solid var(--border-color);
-            background-color: var(--bg-primary);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 0.875rem;
-            font-weight: 500;
+        .category-pill, .clear-filters-btn {
+            display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+            background:transparent; border:1px solid transparent; border-radius:9px;
+            padding:6px 8px; font-size:14px; font-weight:500; color:var(--text-primary);
         }
-
-        .category-pill:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px var(--shadow);
-        }
-
+        .category-pill:hover, .clear-filters-btn:hover {background:var(--bg-secondary)}
         .category-pill.active {
-            color: white;
-            border-color: transparent;
+            background:color-mix(in srgb,var(--cat-color) 15%,var(--bg-primary));
+            border-color:var(--cat-color);
         }
-
-        .category-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-
-        .category-count {
-            background-color: var(--bg-tertiary);
-            padding: 0.125rem 0.5rem;
-            border-radius: var(--radius-full);
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        .category-pill.active .category-count {
-            background-color: rgba(255,255,255,0.25);
-            color: white;
-        }
-
-        .clear-filters-btn {
-            padding: 0.5rem 1rem;
-            border-radius: var(--radius-full);
-            border: 1px dashed var(--border-color);
-            background-color: transparent;
-            cursor: pointer;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            transition: all 0.2s ease;
-        }
-
-        .clear-filters-btn:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
+        .category-dot { width:11px; height:11px; border-radius:50%; background:var(--cat-color) }
+        .category-count {font-size:12px; color:var(--text-secondary);font-variant-numeric:tabular-nums}
+        .clear-filters-btn {color:var(--accent-primary); margin-left:auto}
+        #graph .node.category-deep-learning {--node-color:var(--home-deep-learning)}
+        #graph .node.category-genai {--node-color:var(--home-genai)}
+        #graph .node.category-edge-ml {--node-color:var(--home-edge-ml)}
+        #graph .node.category-machine-learning {--node-color:var(--home-machine-learning)}
+        #graph .node.category-conference {--node-color:var(--home-conference)}
+        #graph .node.category-visualization {--node-color:var(--home-visualization)}
+        #graph .node.category-default {--node-color:var(--home-default)}
+        #graph .node circle {fill:var(--node-color, #8591a3);stroke:color-mix(in srgb,var(--node-color) 85%,#202345)}
+        #graph .node:hover circle {fill:color-mix(in srgb,var(--node-color) 90%,white)}
+        .main-area .section-header {height:32px;margin:0 0 10px}
+        .main-area .section-header h2 {font-size:17px;font-weight:700;letter-spacing:-.025em;line-height:1.25;color:var(--text-primary);margin:0}
+        .graph-symbol {height:22px;width:22px;color:var(--accent-primary)}
+        .graph-card #graph {position:absolute;inset:0}
+        .main-area .graph-card,.main-area .pick-sheet {border-radius:16px}
+        @media(max-width:360px){.main-area .section-header h2{font-size:15px}}
+        @media(min-width:901px) {
+            body {display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+            .main-content {display:flex;flex:1;min-height:0}
+            .dashboard {width:100%;flex:1;min-height:0;padding-block:12px 16px;gap:14px}
+            .main-area .graph-section {min-height:400px}
+            .graph-section .graph-card {min-height:0}
+            .footer p {margin:0}
         }
 
         /* ==========================================
-           MAIN CONTENT AREA (Graph + Recent)
+           MAIN CONTENT AREA (Graph + Work)
            ========================================== */
         .main-area {
             display: grid;
@@ -181,86 +148,57 @@
             opacity: 0.9;
         }
 
-        /* ==========================================
-           RECENT ADDITIONS SECTION
-           ========================================== */
-        .recent-section {
-            display: flex;
-            flex-direction: column;
+        .picks {
+            --iris: #5142a1;
+            --wash: color-mix(in srgb, var(--iris) 14%, var(--bg-primary));
+            min-width: 0; min-height: 0; display: flex; flex-direction: column;
         }
-
-        .recent-card {
-            flex: 1;
-            background-color: var(--bg-secondary);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
+        [data-theme="dark"] .picks { --iris: #c3afff }
+        .picks .section-header { justify-content: space-between; height: 1.6rem }
+        .picks svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; width: 19px; height: 19px }
+        #shuffleWork {
+            display: grid; place-items: center; color: white; background: #6252bc;
+            padding: 0; width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
         }
-
-        .recent-list {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            overflow-y: auto;
+        #shuffleWork:hover { color: white; background: #453596 }
+        #shuffleWork:disabled { opacity: .45; cursor: default }
+        .pick-sheet {
+            border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            padding: 0 16px; flex: 1; min-height: 0; display: flex; flex-direction: column;
         }
-
-        .recent-item {
-            display: block;
-            padding: 0.875rem;
-            background-color: var(--bg-primary);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            text-decoration: none;
-            transition: all 0.2s ease;
+        #pickList { flex: 1; display: grid; grid-auto-rows: 1fr; min-height: 0; contain: size }
+        .pick-row {
+            display: grid; grid-template-columns: 40px 1fr 12px; gap: 10px; align-items: center;
+            text-decoration: none; color: var(--text-primary); min-height: 0;
         }
-
-        .recent-item:hover {
-            border-color: var(--accent-primary);
-            transform: translateX(4px);
+        .pick-row + .pick-row, .pick-links { border-top: 1px solid var(--border-color) }
+        .pick-icon {
+            display:grid;place-items:center;width:40px;height:40px;border-radius:13px;
+            background:#e1defc;color:#503da7;
         }
-
-        .recent-item-title {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.375rem;
-            line-height: 1.3;
+        .pick-row[data-group="project"] .pick-icon {background:#d6e9fc;color:#235b9e}
+        .pick-icon svg {width:22px;height:22px;stroke-width:1.8}
+        .pick-row:hover .pick-icon,.pick-row:focus-visible .pick-icon {background:var(--iris);color:var(--bg-primary)}
+        .pick-row[data-group="project"] small {color:#285d9d}
+        [data-theme="dark"] .pick-row[data-group="project"] small {color:#a6ceff}
+        .pick-row small { display: block; text-transform: uppercase; font-family: inherit; font-size: 11px; line-height: 1.4; font-weight: 600; letter-spacing: .1em; color: var(--iris); margin-bottom: 4px }
+        .pick-row strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: 15px; font-weight: 600; line-height: 1.3 }
+        .pick-row:hover, .pick-links a:hover { color: var(--iris); text-decoration: underline }
+        .pick-arrow { color: var(--text-secondary); font-size: 14px }
+        .pick-links { display: flex; justify-content: space-evenly; align-items: center; padding: 13px 0; gap: 8px }
+        .pick-links a { color: var(--text-primary); text-decoration: none; font-size: 13px; font-weight: 500 }
+        .pick-links::before { content: ""; height: 13px; width: 1px; background: var(--border-color); order: 1 }
+        .pick-links a:last-child { order: 2 }
+        .pick-msg { margin: auto; color: var(--text-secondary); font-size: 14px }
+        @media (max-width: 900px) {
+            #pickList { contain: none; grid-auto-rows: minmax(80px,auto) }
+            .pick-row strong { display: block }
         }
-
-        .recent-item-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        .recent-item-category {
-            padding: 0.125rem 0.5rem;
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            color: white;
-            font-size: 0.65rem;
-            text-transform: uppercase;
-        }
-
-        .view-all-link {
-            display: block;
-            text-align: center;
-            padding: 0.75rem;
-            font-size: 0.85rem;
-            color: var(--accent-primary);
-            text-decoration: none;
-            font-weight: 600;
-            margin-top: 0.75rem;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .view-all-link:hover {
-            text-decoration: underline;
+        @media (prefers-reduced-motion: no-preference) {
+            .pick-icon { transition: transform .2s,background .2s }
+            .pick-row { animation: pick-in .27s ease-out both; animation-delay: var(--delay) }
+            @keyframes pick-in { from { opacity: 0; transform: translateY(4px) } }
         }
 
         /* ==========================================
@@ -302,9 +240,7 @@
                 min-height: 400px;
             }
 
-            .recent-card {
-                max-height: 300px;
-            }
+
         }
 
         @media (max-width: 600px) {
@@ -337,7 +273,7 @@
     <!-- Header -->
     <header class="header">
         <div class="container">
-            <h1 class="logo">🧠 Tiny AI World</h1>
+            <h1 class="logo"><img src="assets/images/tiny-ai.svg" alt="" width="30" height="30" style="display:inline-block;vertical-align:middle;margin:-3px 3px 0 0"> Tiny AI World</h1>
             <nav class="nav">
                 <a href="index.html" class="nav-link active">Home</a>
                 <a href="notes.html" class="nav-link">All Notes</a>
@@ -366,25 +302,24 @@
         <div class="dashboard">
 
             <!-- Categories Bar -->
-            <section class="categories-section">
-                <div class="section-header">
-                    <span class="section-icon">🏷️</span>
-                    <span class="section-title">Categories</span>
-                </div>
+            <section aria-label="Filter the graph by topic">
                 <div id="categoryFilters" class="categories-container">
                     <!-- Populated by JavaScript -->
                     <span style="color: var(--text-secondary); font-size: 0.85rem;">Loading categories...</span>
                 </div>
             </section>
 
-            <!-- Main Area: Graph + Recent -->
+            <!-- Main Area: Graph + Work -->
             <div class="main-area">
 
                 <!-- Graph Section -->
                 <section class="graph-section">
                     <div class="section-header">
-                        <span class="section-icon">🗺️</span>
-                        <span class="section-title">Knowledge Graph</span>
+                        <svg class="graph-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                            <path d="M5 8 18 5 15 19Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                            <circle cx="5" cy="8" r="3.5"/><circle cx="18" cy="5" r="3"/><circle cx="15" cy="19" r="3.5"/>
+                        </svg>
+                        <h2>Knowledge Graph</h2>
                     </div>
                     <div id="graphContainer" class="graph-card">
                         <div id="loadingSpinner" class="loading-spinner">
@@ -396,20 +331,19 @@
                     </div>
                 </section>
 
-                <!-- Recent Additions Section -->
-                <section class="recent-section">
+                <section class="picks" aria-labelledby="pickHeading">
                     <div class="section-header">
-                        <span class="section-icon">✨</span>
-                        <span class="section-title">Recent Additions</span>
+                        <h2 id="pickHeading">A Little Bit of Everything</h2>
+                        <button type="button" id="shuffleWork" aria-label="Shuffle projects and public work" title="Shuffle" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+                        </button>
                     </div>
-                    <div class="recent-card">
-                        <div id="recentList" class="recent-list">
-                            <!-- Populated by JavaScript -->
-                            <span style="color: var(--text-secondary); font-size: 0.85rem;">Loading...</span>
-                        </div>
-                        <a href="notes.html" class="view-all-link">View all notes →</a>
+                    <div class="pick-sheet">
+                        <div id="pickList" aria-live="polite" aria-atomic="true"><span class="pick-msg">Choosing a few highlights…</span></div>
+                        <div class="pick-links"><a href="projects.html">Projects →</a><a href="cv.html#work">Public work →</a></div>
                     </div>
                 </section>
+
             </div>
         </div>
 
@@ -445,23 +379,14 @@
         // ==========================================
         // CATEGORY COLORS & UTILITIES
         // ==========================================
-        const CATEGORY_COLORS = {
-            'deep-learning': '#ec4899',      // Pink - stands out
-            'edge-ml': '#3b82f6',            // Blue - classic tech
-            'machine-learning': '#10b981',   // Emerald - fresh green
-            'genai': '#a855f7',              // Purple - AI/futuristic
-            'visualization': '#06b6d4',      // Cyan - data/charts
-            'conference': '#f97316',         // Orange - events/energy
-            'default': '#6b7280'
-        };
-
-        function getCategoryColor(category) {
-            const normalized = (category || '').toLowerCase().trim();
-            return CATEGORY_COLORS[normalized] || '#6b7280';
-        }
+        const HOME_COLORS = {"deep-learning": "#df729e", "genai": "#a180dc", "edge-ml": "#6899e6", "machine-learning": "#48b5a5", "conference": "#eaa34e", "visualization": "#46acc8", "default": "#8591a3"};
+        Object.entries(HOME_COLORS).forEach(([key,color])=>document.documentElement.style.setProperty('--home-'+key,color));
+        function getCategoryColor(category) {return HOME_COLORS[category] || HOME_COLORS.default}
 
         function formatCategoryLabel(category) {
             if (!category) return 'Uncategorized';
+            if(category==='genai') return 'GenAI';
+            if(category==='edge-ml') return 'Edge ML';
             return category
                 .toString()
                 .split(/[-_\s]/)
@@ -500,13 +425,10 @@
                 notesData = data.nodes || [];
 
                 renderCategories();
-                renderRecentAdditions();
             } catch (error) {
                 console.error('Error loading data:', error);
                 document.getElementById('categoryFilters').innerHTML =
                     '<span style="color: var(--text-secondary);">Could not load categories</span>';
-                document.getElementById('recentList').innerHTML =
-                    '<span style="color: var(--text-secondary);">Could not load notes</span>';
             }
         }
 
@@ -536,7 +458,7 @@
                 const color = getCategoryColor(category);
                 const label = formatCategoryLabel(category);
                 return `
-                    <button class="category-pill" data-category="${category}" style="--cat-color: ${color};">
+                    <button class="category-pill" aria-pressed="false" data-category="${category}" style="--cat-color: ${color};">
                         <span class="category-dot" style="background-color: ${color};"></span>
                         <span>${label}</span>
                         <span class="category-count">${count}</span>
@@ -580,17 +502,9 @@
 
             pills.forEach(pill => {
                 const category = pill.dataset.category;
-                const color = getCategoryColor(category);
-
-                if (activeFilters.has(category)) {
-                    pill.classList.add('active');
-                    pill.style.backgroundColor = color;
-                    pill.style.borderColor = color;
-                } else {
-                    pill.classList.remove('active');
-                    pill.style.backgroundColor = '';
-                    pill.style.borderColor = '';
-                }
+                const on = activeFilters.has(category);
+                pill.classList.toggle('active',on);
+                pill.setAttribute('aria-pressed',String(on));
             });
 
             clearBtn.style.display = activeFilters.size > 0 ? 'inline-block' : 'none';
@@ -603,39 +517,6 @@
         }
 
         // ==========================================
-        // RECENT ADDITIONS
-        // ==========================================
-        function renderRecentAdditions() {
-            const container = document.getElementById('recentList');
-
-            const recentNotes = notesData
-                .filter(note => note.date)
-                .sort((a, b) => new Date(b.date) - new Date(a.date))
-                .slice(0, 6);
-
-            if (recentNotes.length === 0) {
-                container.innerHTML = '<span style="color: var(--text-secondary);">No notes yet</span>';
-                return;
-            }
-
-            container.innerHTML = recentNotes.map(note => {
-                const color = getCategoryColor(note.category);
-                const label = formatCategoryLabel(note.category);
-                const relativeDate = formatRelativeDate(note.date);
-
-                return `
-                    <a href="/notes/note.html?id=${note.id}" class="recent-item">
-                        <div class="recent-item-title">${note.name}</div>
-                        <div class="recent-item-meta">
-                            <span class="recent-item-category" style="background-color: ${color};">${label}</span>
-                            <span>${relativeDate}</span>
-                        </div>
-                    </a>
-                `;
-            }).join('');
-        }
-
-        // ==========================================
         // INITIALIZE
         // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
@@ -643,10 +524,93 @@
         });
     </script>
 
-    <!-- Load main.js for any shared functionality -->
-    <script src="assets/js/main.js"></script>
-
-
+    <script>
+(async function workSampler() {
+    const list = document.getElementById('pickList');
+    const button = document.getElementById('shuffleWork');
+    const shapes = {
+        Project: 'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M8 5l9 5',
+        Video: 'M2 5h20v14H2zM10 9l5 3-5 3z',
+        Talk: 'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6',
+        Award: 'M5 9a7 7 0 1 0 14 0A7 7 0 1 0 5 9M7 14l-1 8 6-3 6 3-1-8M9 9l2 2 4-4',
+        'Open source': 'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+        Poster: 'M3 4h18v13H3zM7 8h10M7 12h5M12 17v5M8 22h8',
+        Notebook: 'M6 3h14v18H6zM3 7h5M3 12h5M3 17h5M11 8h5',
+        Research: 'M9 2h6M10 2v7L4 19q-1 2 2 2h12q3 0 2-2L14 9V2M8 13h8'
+    };
+    function projects(md) {
+        return md.split(/^##[ \t]+/m).slice(1).map(block => {
+            const [title,...lines] = block.trim().split(/\r?\n/);
+            const fields = {};
+            for (const line of lines) {
+                if (!line.trim()) break;
+                const match = line.match(/^([\w-]+):\s*(.*)$/);
+                if (match) fields[match[1]] = match[2].trim();
+            }
+            const kind = fields.category === 'Colab' ? 'Notebook' : fields.category === 'Research' ? 'Research' : 'Project';
+            let url = fields.url || '';
+            if (kind === 'Notebook') url = url.replace('https://github.com/', 'https://colab.research.google.com/github/');
+            if (title === 'Audio Classifier') url = 'notes/note.html?id=edge-audio';
+            if (title === 'Motion Classifier') url = 'notes/note.html?id=edge-motion';
+            return {title:title.trim(), url, kind, group:fields.category, project:true, draft:fields.draft==='true'};
+        });
+    }
+    function publicWork(data) {
+        return data.work.map(item => {
+            const type = String(item.type).toLowerCase();
+            const kind = /poster/i.test(item.role) ? 'Poster' : ({oss:'Open source',talk:'Talk',award:'Award'})[type] || (type.charAt(0).toUpperCase()+type.slice(1));
+            return {...item, kind, group:kind, project:false};
+        });
+    }
+    async function read(path, parser) {
+        const response = await fetch('assets/data/'+path,{cache:'no-cache'});
+        if (!response.ok) throw Error(path);
+        return parser(await (path.endsWith('.json') ? response.json() : response.text()));
+    }
+    const results = await Promise.allSettled([read('projects.md',projects),read('cv.json',publicWork)]);
+    const pool = results.flatMap(r=>r.status==='fulfilled'?r.value:[]).filter(x=>
+        !x.draft && x.title && x.title!=='Tiny AI World' && /^(https?:\/\/[^\s]+|notes\/note\.html\?id=[\w-]+)$/.test(x.url));
+    function key(x) {
+        if (/pathology report (quality|checker)/i.test(x.title)) return 'pathology-checker';
+        return x.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+    }
+    let previous = new Set();
+    try { previous = new Set(JSON.parse(sessionStorage.getItem('tiny-picks') || '[]')); } catch {}
+    function shuffle() {
+        const chosen = [], groups = new Set(), seen = new Set(), titles = new Set();
+        for (const project of [true,false,true,false,false]) {
+            let options = pool.filter(x=>!seen.has(key(x)) && !titles.has(x.title.toLowerCase()));
+            if (!options.length) break;
+            for (const prefer of [x=>x.project===project, x=>!previous.has(key(x)), x=>!groups.has(x.group)]) {
+                const subset = options.filter(prefer);
+                if (subset.length) options = subset;
+            }
+            const item = options[Math.floor(Math.random()*options.length)];
+            chosen.push(item); groups.add(item.group); seen.add(key(item)); titles.add(item.title.toLowerCase());
+        }
+        previous = seen;
+        try { sessionStorage.setItem('tiny-picks',JSON.stringify([...seen])); } catch {}
+        list.replaceChildren(...chosen.map((item,i)=>{
+            const a = document.createElement('a');
+            a.className='pick-row'; a.dataset.group=item.project?'project':'public'; a.href=item.url; a.title=item.title;
+            a.style.setProperty('--delay',i*35+'ms');
+            a.innerHTML='<span class="pick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path/></svg></span><span><small></small><strong></strong></span><span class="pick-arrow" aria-hidden="true">↗</span>';
+            a.querySelector('path').setAttribute('d',shapes[item.kind] || shapes.Notebook);
+            a.querySelector('small').textContent=item.kind;
+            a.querySelector('strong').textContent=item.title;
+            return a;
+        }));
+        button.disabled=pool.length<=chosen.length;
+        if (!chosen.length) {
+            const msg=document.createElement('p'); msg.className='pick-msg';
+            msg.textContent='Browse my projects and public work below.'; list.append(msg);
+        }
+    }
+    button.addEventListener('click',shuffle);
+    shuffle();
+})();
+    </script>
+    <!-- Home handles category filtering directly. -->
         <!--
       CHATBOT POPUP WIDGET FOR PELINBALCI.COM
 
@@ -663,7 +627,7 @@
       <!-- Chat Popup -->
       <div id="chatbot-popup" class="chatbot-hidden">
         <div id="chatbot-header">
-          <span>🧠 Ask My Notes</span>
+          <span><img src="assets/images/tiny-ai.svg" alt="" width="20" height="20" style="display:inline-block;vertical-align:middle;margin:-3px 3px 0 0"> Ask My Notes</span>
           <button onclick="toggleChatbot()" aria-label="Close chat">✕</button>
         </div>
         <iframe
@@ -802,3 +766,4 @@
 </script>
 </body>
 </html>
+

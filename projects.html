@@ -7,16 +7,75 @@
     <title>Projects - Tiny AI World</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="assets/images/tiny-ai.svg">
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
-</head>
+<style>
+.pg{color:var(--text-primary);padding-bottom:2rem}
+.pg [hidden]{display:none!important}
+.pg .intro{text-align:center;margin:.25rem auto 1.8rem}
+.pg .intro h1{font-size:clamp(2rem,5vw,2.65rem);letter-spacing:-.04em}
+.pg p{line-height:1.6}
+.pg .hero,.pg .art{position:relative;isolation:isolate;overflow:hidden}
+.pg .hero{background:linear-gradient(120deg,#4843c2,#7439c7 64%,#b34db7);border-radius:22px;padding:clamp(1.5rem,4vw,3rem);color:white}
+.pg .hero h2{font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.04em;margin:.35rem 0}
+.pg .hero p{max-width:58%;font-size:1.05rem}
+.pg .hero svg{position:absolute;right:2%;top:5%;height:90%;width:38%;z-index:-1}
+.pg .kicker{font-size:.74rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.pg .actions,.pg .tags,.pg .filters{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.pg .actions{margin-top:1.1rem;gap:1rem}
+.pg .tags{margin:1rem 0 .1rem;gap:.35rem}
+.pg .tags span{font-size:.78rem;border-radius:6px;padding:.16rem .52rem;background:var(--bg-tertiary)}
+.pg .hero .tags span{background:#ffffff26}
+.pg a{color:inherit;font-weight:650;text-underline-offset:4px}
+.pg .go,.pg button,.pg .jump{font:inherit;font-weight:650;font-size:.91rem;cursor:pointer;padding:.58rem 1rem;border-radius:999px;border:1px solid var(--border-color);text-decoration:none;color:inherit;background:var(--bg-primary)}
+.pg .hero .go{background:white;color:#5137a5;border:none}
+.pg button[aria-pressed=true],.pg .tile .go{background:#5544c7;border-color:#5544c7;color:white}
+.pg .filters{justify-content:center;margin:1rem auto 1.8rem}
+.pg .jump,.pg .book .go{background:#ffbf3e;color:#312108;border-color:#ffbf3e}
+.pg .section-title{text-align:center;font-size:clamp(1.6rem,3.5vw,2rem);letter-spacing:-.035em;margin:2.8rem 0 .6rem}
+.pg .tiles{display:grid;gap:1.45rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,308px),1fr))}
+.pg .tile,.pg .book{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.pg .art{height:148px;display:grid;place-items:center;background:linear-gradient(125deg,var(--a),var(--b))}
+.pg .art:before,.pg .art:after{content:"";position:absolute;width:11rem;height:11rem;border:1px solid #ffffff70;border-radius:50%;top:-6rem;left:-3rem;box-shadow:0 0 0 22px #ffffff13,0 0 0 44px #ffffff13}
+.pg .art:after{inset:auto -3rem -7rem auto}
+.pg .art b{font-size:3.7rem;filter:drop-shadow(0 6px 5px #30205030);transition:transform .25s}
+.pg .copy{padding:1.3rem;display:flex;flex-direction:column;flex:1}
+.pg h3{line-height:1.25;font-size:1.28rem;margin-bottom:.55rem;letter-spacing:-.02em}
+.pg .copy p{flex:1;font-size:.94rem}
+.pg .copy .actions{font-size:.9rem}
+.pg #colab{scroll-margin-top:110px}
+.pg .book{margin:1rem auto;max-width:940px;flex-direction:row;align-items:center;padding:1.25rem;gap:1.2rem;flex-wrap:wrap}
+.pg .book b{font-size:2rem}
+.pg .book div:first-of-type{flex:1 1 280px}
+.pg .book .actions{margin:0;font-size:.9rem}
+.pg .book h3{margin-bottom:.25rem;font-size:1.1rem}
+.pg .book p{font-size:.94rem}
+.pg a:focus-visible,.pg button:focus-visible{outline:3px solid #f29b25;outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.pg .tile:hover,.pg .book:hover{transform:translateY(-5px);box-shadow:0 12px 24px var(--shadow)}
+.pg .tile:hover b{transform:rotate(-9deg) scale(1.15)}
+.pg .go:hover,.pg button:hover{filter:brightness(.92)}
+}
+@media(max-width:720px){
+.header .container{flex-wrap:wrap;gap:.6rem}
+.header .nav{order:3;width:100%;justify-content:space-between;gap:.2rem;flex-wrap:wrap}
+.header .nav-link{font-size:.84rem;padding:.3rem}
+.pg .hero p{max-width:100%}
+.pg .hero svg{height:82px;right:0;top:0;width:98px}
+.pg .hero h2{max-width:80%}
+.pg .book{gap:.7rem}
+.pg .book b{display:none}
+.pg .filters{gap:.4rem}
+.pg button,.pg .jump{padding:.45rem .8rem}
+}
+</style></head>
 <body>
     <!-- Header -->
     <header class="header">
         <div class="container">
-            <h1 class="logo">🧠 Tiny AI World</h1>
+            <h1 class="logo"><img src="assets/images/tiny-ai.svg" alt="" width="30" height="30" style="display:inline-block;vertical-align:middle;margin:-3px 3px 0 0"> Tiny AI World</h1>
             <nav class="nav">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="notes.html" class="nav-link">All Notes</a>
@@ -33,218 +92,26 @@
     <!-- Main Content -->
     <main class="main-content">
         <div class="container">
-            <!-- Header Section -->
-            <section style="text-align: center; margin-bottom: 3rem;">
-                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Projects</h1>
-                <p style="font-size: 1.25rem; color: var(--text-secondary);">
-                    Experiments, implementations, and real-world applications
-                </p>
-            </section>
-
-            <!-- Featured Project -->
-            <section style="max-width: 900px; margin: 0 auto 4rem;">
-                <div style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); padding: 3rem; border-radius: var(--radius-lg); color: white; position: relative; overflow: hidden;">
-                    <div style="position: relative; z-index: 1;">
-                        <span style="display: inline-block; padding: 0.25rem 0.75rem; background-color: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600; margin-bottom: 1rem;">FEATURED</span>
-                        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Tiny AI World</h2>
-                        <p style="font-size: 1.125rem; margin-bottom: 1.5rem; opacity: 0.9; line-height: 1.6;">
-                            An interactive platform for organizing and visualizing learning materials.
-                            Built with D3.js, this project demonstrates the power of connected knowledge and visual learning. Thanks to Claude and ChatGPT.
-                        </p>
-                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-                            <span style="padding: 0.25rem 0.75rem; background-color: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 0.875rem;">D3.js</span>
-                            <span style="padding: 0.25rem 0.75rem; background-color: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 0.875rem;">JavaScript</span>
-                            <span style="padding: 0.25rem 0.75rem; background-color: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 0.875rem;">GitHub Pages</span>
-                        </div>
-                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                            <a href="index.html" style="padding: 0.75rem 1.5rem; background-color: white; color: var(--accent-primary); border-radius: var(--radius-md); text-decoration: none; font-weight: 600;">
-                                View Project
-                            </a>
-                            <a href="https://github.com/pelinbalci/pelinbalci.github.io" target="_blank" style="padding: 0.75rem 1.5rem; background-color: rgba(255,255,255,0.2); color: white; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; border: 2px solid white;">
-                                GitHub Repo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Projects Grid -->
-            <section style="max-width: 1200px; margin: 0 auto;">
-                <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center;">My Awesome Projects</h2>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem;">
-
-                    <!-- Project Card Template (EXPLI) -->
-                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;">
-                        <!-- Project Image Placeholder -->
-                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
-                            ✨
-                        </div>
-
-                        <!-- Project Content -->
-                        <div style="padding: 1.5rem;">
-                            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
-                                <a href="#" style="color: var(--text-primary); text-decoration: none;">Expli</a>
-                            </h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                Expli is an AI-powered explanation assistant designed to transform complex text, images,
-                                and audio into gentle, easy-to-understand insights. It offers personalized learning modes
-                                tailored to your specific needs, ranging from simple analogies for beginners to rigorous
-                                technical formulations with professional math rendering for engineers.
-                            </p>
-
-                            <!-- Tech Tags -->
-                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Frontend: React 19 & TypeScript</span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">AI Engine: gemini-3-flash-preview & gemini-2.5-flash-preview-tts</span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Math Rendering: KaTeX </span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Web APIs: Web Audio API and MediaRecorder API </span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Build & Deployment: Netlify </span>
-                            </div>
-
-                            <!-- Project Links -->
-                            <div style="display: flex; gap: 1rem;">
-                                <a href="https://expli.netlify.app/" style="color: var(--accent-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none;">
-                                    Live Demo →
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project Card Template (MOVIE RECOMMENDATION) -->
-                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;">
-                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
-                            🎬
-                        </div>
-                        <div style="padding: 1.5rem;">
-                            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
-                                <a href="https://pelinbalci-movierecommendation.streamlit.app/" style="color: var(--text-primary); text-decoration: none;">Movie Recommendation System</a>
-                            </h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                A personalized movie recommendation engine using collaborative filtering with matrix factorization. Rate movies you've seen and get tailored suggestions based on learned preferences.
-                            </p>
-                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Python</span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">TensorFlow</span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Streamlit</span>
-                            </div>
-                            <div style="display: flex; gap: 1rem;">
-                                <a href="https://pelinbalci-movierecommendation.streamlit.app/" style="color: var(--accent-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none;">
-                                    Live Demo →
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <!-- Project Card Template (EASY OCR) -->
-                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;">
-                        <!-- Project Image Placeholder -->
-                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
-                            🤖
-                        </div>
-
-                        <!-- Project Content -->
-                        <div style="padding: 1.5rem;">
-                            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
-                                <a href="#" style="color: var(--text-primary); text-decoration: none;">Easy OCR</a>
-                            </h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                This project aims to use EasyOCR to detect the text in the images. It is deployed to
-                                HuggingFace Space and the UI is designed with Streamlit.
-                            </p>
-
-                            <!-- Tech Tags -->
-                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Python</span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Streamlit</span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">EasyOCR</span>
-                            </div>
-
-                            <!-- Project Links -->
-                            <div style="display: flex; gap: 1rem;">
-                                <a href="https://huggingface.co/spaces/pelinbalci/easyocr" style="color: var(--accent-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none;">
-                                    Live Demo →
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project Card Template (LANGUAGE DETECTION) -->
-                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s;">
-                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
-                            📊
-                        </div>
-                        <div style="padding: 1.5rem;">
-                            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
-                                <a href="#" style="color: var(--text-primary); text-decoration: none;">Language Detection</a>
-                            </h3>
-                            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                                I've learned how to use HuggingFace and Streamlit with this project. It is a simple language detection UI.
-                            </p>
-                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Python</span>
-                                <span style="padding: 0.25rem 0.75rem; background-color: var(--bg-tertiary); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">Streamlit</span>
-                            </div>
-                            <div style="display: flex; gap: 1rem;">
-                                <a href="https://huggingface.co/spaces/pelinbalci/LanguageDetection" style="color: var(--accent-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none;">
-                                    Live Demo →
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-
-                </div>
-            </section>
-
-            <!-- Colab Notebooks Section -->
-            <section style="max-width: 900px; margin: 4rem auto;">
-                <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center;">Google Colab Notebooks</h2>
-                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
-                    Interactive tutorials and experiments you can run in your browser
-                </p>
-
-                <div style="display: flex; flex-direction: column; gap: 1rem;">
-
-                    <!-- Colab Link Example -->
-                    <div style="background-color: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-                        <div>
-                            <h3 style="margin-bottom: 0.5rem;">Quantization</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Quantization with PyTorch and TensorFlow</p>
-                        </div>
-                        <a href="https://github.com/pelinbalci/LLM_Notebooks/blob/main/Quantization.ipynb" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background-color: #F9AB00; color: #1a1a1a; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; white-space: nowrap;">
-                            Open in Colab
-                        </a>
-                    </div>
-
-
-                    <!-- Deep Dream Notebook -->
-                    <div style="background-color: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-                        <div>
-                            <h3 style="margin-bottom: 0.5rem;">Deep Dream from Scratch</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Understanding how neural networks "see" through feature visualization with PyTorch</p>
-                        </div>
-                        <a href="https://colab.research.google.com/drive/1EvQjVea0M3qkUVMkil3ZtujnGcRGjBB_?usp=sharing" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background-color: #F9AB00; color: #1a1a1a; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; white-space: nowrap;">
-                            Open in Colab
-                        </a>
-                    </div>
-
-                    <!-- Add more Colab notebooks here -->
-                    <div style="background-color: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-lg); border: 2px dashed var(--border-color); text-align: center;">
-                        <p style="color: var(--text-secondary);"></p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Call to Action -->
+            
+<div class="pg">
+<div class="intro"><h1>Projects</h1><p>Small models, curious experiments and things you can try.</p></div>
+<section class="hero" id="featured" hidden></section>
+<section><h2 class="section-title">My Awesome Projects</h2>
+<div id="filters" class="filters" role="group" aria-label="Filter projects"></div>
+<div id="cards" class="tiles"></div></section>
+<section id="colab" hidden><h2 class="section-title">Google Colab Notebooks</h2>
+<div id="books"></div></section>
+<noscript>Enable JavaScript to browse projects.</noscript>
+<div id="offline" hidden><label>Choose the gallery’s projects.md to preview your changes <input id="pick" type="file" accept=".md"></label></div>
+</div>
+<!-- Call to Action -->
             <section style="max-width: 600px; margin: 4rem auto; text-align: center; padding: 2rem; background-color: var(--bg-secondary); border-radius: var(--radius-lg);">
-                <h2 style="margin-bottom: 1rem;">Reach me</h2>
+                <h2 style="margin-bottom: 1rem;">Get in touch</h2>
                 <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
-                    if you have any questions about my projects!
+                    Have a question about one of these projects?
                 </p>
                 <a href="https://www.linkedin.com/in/pelin-balci/" style="display: inline-block; padding: 0.75rem 2rem; background-color: var(--accent-primary); color: white; border-radius: var(--radius-md); text-decoration: none; font-weight: 600;">
-                    Linkedin ->
+                    LinkedIn ↗
                 </a>
             </section>
         </div>
@@ -253,7 +120,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Tiny AI World. Free and Open Source.</p>
+            <p>&copy; 2026 Tiny AI World. Free and Open Source.</p>
             <p>
                 <a href="https://github.com/pelinbalci/pelinbalci.github.io" target="_blank">GitHub</a> •
                 <a href="LICENSE">License</a> •
@@ -265,15 +132,70 @@
     <!-- Scripts -->
     <script src="assets/js/theme.js"></script>
 
-    <style>
-        [style*="transition"] {
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const colors=['#667eea,#9552b1','#ff8270,#e64077','#24bbae,#2079d3','#538dea,#633ec8','#faaf48,#ee6196','#21bca4,#4d84ec','#b576ed,#5357cf','#fc8398,#a14ed3','#5a8bef,#2bcad0','#fcac51,#fc6479'];
+function parse(md){
+  return md.replace(/\r/g,'').split(/^## +/m).slice(1).map(block=>{
+    const [head,...body]=block.trim().split(/\n\s*\n/);
+    const [title,...lines]=head.split('\n');
+    const item={title,description:body.join(' ')};
+    for(const line of lines){
+      const key=line.split(':')[0];
+      if(['icon','category','tags','url','link','second','second_url'].includes(key))item[key]=line.slice(key.length+1).trim();
+    }
+    return item;
+  });
+}
+function link(url,label,primary=false){
+  if(!/^https?:\/\//i.test(url||''))return '';
+  return '<a class="'+(primary?'go':'extra')+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+}
+function actions(p){
+  const notebook=p.category==='Colab';
+  const target=notebook?p.url.replace('https://github.com/','https://colab.research.google.com/github/'):p.url;
+  return '<div class="actions">'+link(target,notebook?'Open in Colab':p.link||'Explore',true)+(notebook?link(p.url,'GitHub'):link(p.second_url,p.second||'More'))+'</div>';
+}
+function tags(p){
+  return p.tags?'<div class="tags">'+p.tags.split('·').map(t=>'<span>'+esc(t.trim())+'</span>').join('')+'</div>':'';
+}
+function orbit(p){
+  return '<svg viewBox="0 0 340 260" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".45"><ellipse cx="170" cy="130" rx="145" ry="63" transform="rotate(-24 170 130)"/><ellipse cx="170" cy="130" rx="145" ry="63" transform="rotate(38 170 130)"/><circle cx="170" cy="130" r="87" stroke-dasharray="3 6"/></g><circle cx="170" cy="130" r="60" fill="#fff" fill-opacity=".16"/><g text-anchor="middle"><text x="170" y="154" font-size="76">'+esc(p.icon)+'</text><text x="62" y="70" font-size="32">✨</text><text x="282" y="86" font-size="30">🪐</text><text x="88" y="222" font-size="30">📚</text><text x="277" y="215" font-size="32">💡</text></g></svg>';
+}
+function render(md){
+  const all=parse(md);
+  if(!all.length)throw Error('Empty gallery');
+  const hero=all.find(p=>p.category==='Featured');
+  const cards=all.filter(p=>p!==hero&&p.category!=='Colab');
+  const books=all.filter(p=>p.category==='Colab');
+  $('featured').hidden=!hero;
+  if(hero)$('featured').innerHTML=orbit(hero)+'<span class="kicker">✦ Featured</span><h2>'+esc(hero.title)+'</h2><p>'+esc(hero.description)+'</p>'+tags(hero)+actions(hero);
+  const categories=['All',...new Set(cards.map(p=>p.category||'Other'))];
+  $('filters').innerHTML=categories.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+esc(c)+'</button>').join('')+(books.length?'<a class="jump" href="#colab">Colab ↓</a>':'');
+  $('cards').innerHTML=cards.map((p,i)=>{
+    const [a,b]=colors[i%colors.length].split(',');
+    return '<article class="tile"><div aria-hidden="true" class="art" style="--a:'+a+';--b:'+b+'"><b>'+esc(p.icon||'🚀')+'</b></div><div class="copy"><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p>'+tags(p)+actions(p)+'</div></article>';
+  }).join('');
+  const buttons=$('filters').querySelectorAll('button');
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    Array.from($('cards').children).forEach((node,j)=>node.hidden=i!==0&&(cards[j].category||'Other')!==categories[i]);
+  });
+  $('colab').hidden=!books.length;
+  $('books').innerHTML=books.map(p=>'<article class="book"><b aria-hidden="true">'+esc(p.icon)+'</b><div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p></div>'+actions(p)+'</article>').join('');
+  if(location.hash==='#colab')$('colab').scrollIntoView();
+}
 
-        [style*="transition"]:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 16px var(--shadow);
-        }
-    </style>
-</body>
-</html>
+function chooseFile(){
+  $('offline').hidden=false;
+  $('pick').onchange=async e=>{if(e.target.files.length)render(await e.target.files[0].text());};
+}
+if(location.protocol==='file:')chooseFile();
+else fetch('assets/data/projects.md',{cache:'no-cache'}).then(r=>{
+  if(!r.ok)throw Error('Gallery unavailable');
+  return r.text();
+}).then(render).catch(chooseFile);
+
+</script>
+</body></html>
